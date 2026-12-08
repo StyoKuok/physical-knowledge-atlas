@@ -1,0 +1,15 @@
+{
+  "default": "Free network with progressive research introduction",
+  "introNodes": 5,
+  "technicalNodes": 4,
+  "connectionNodes": 9,
+  "evidenceNodes": 13,
+  "stages": 4,
+  "paperReading": "English: source, method, applicability boundary, agenda connection",
+  "realDragDistance": 59.8680609666391,
+  "allPapers": 110,
+  "sourceSearch": true,
+  "librarySearch": true,
+  "mobileOverflow": false,
+  "errors": []
+}

@@ -1,0 +1,29 @@
+{
+  "name": "physical-knowledge-atlas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An interactive, source-grounded research agenda for learning through physical interaction",
+  "scripts": {
+    "serve": "vite --host 127.0.0.1",
+    "check": "node scripts/check.cjs",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource/dm-sans": "^5.3.1",
+    "@fontsource/libre-baskerville": "^5.3.1",
+    "@xyflow/react": "^13.0.3",
+    "d3-force": "^3.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-force-graph-2d": "^1.29.3"
+  },
+  "devDependencies": {
+    "vite": "^8.4.2"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}
