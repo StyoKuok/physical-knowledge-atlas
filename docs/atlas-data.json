@@ -2305,13 +2305,14 @@
         "Minghui Zheng",
         "Yan Gu"
       ],
-      "date": "",
-      "url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/kim26cb/kim26cb.pdf",
-      "abstract": "The integration of foundation models (FMs) into robotics has accelerated real-world deployment, while introducing new safety challenges arising from open-ended semantic reasoning and em- bodied physical action. These challenges re- quire safety notions beyond physical constraint satisfaction. In this position paper, we charac- terize FM-enabled robot safety along three di- mensions: action safety (physical feasibility and constraint compliance), decision safety (seman- tic and contextual appropriateness), and human- centered safety (conformance to human intent, norms, and expectations). We argue that existing approaches, including static verification, mono- lithic controllers, and end-to-end learned policies, are insufficient in settings where tasks, environ- ments, and human expectations are open-ended, long-tailed, and subject to adaptation over time. To address this gap, we propose modular safety guardrails, consisting of monitoring (evaluation) and intervention layers, as an architectural foun- dation for comprehensive safety across the auton- omy stack. Beyond modularity, we highlight pos- sible cross-layer co-design opportunities through representation alignment and conservatism alloca- tion to enable faster, less conservative, and more effective safety enforcement. We call on the com- munity to explore richer guardrail modules and principled co-design strategies to advance safe real-world physical AI deployment. † Equal co-lead contribution. ‡ Equal second-author con- tribution.*Equal senior advising. This work is not associ- ated with Amazon. 1Texas A&M University 2Purdue Univer- sity 3Amazon 4NVIDIA. Correspondence to: Yiwei Lyu , Minghui Zheng , Yan Gu. Proceedings of the 43 rd International Conference on Machine Learning, Seoul, South Korea. PMLR 306, 2026. Copyright 2026 by the author(s). 1. Introduction Foundation models (FMs), large-scale networks pretrained for broad generalization, are rapidly becoming core com- ponents of modern robotic autonomy stacks (Firoozi et al., 2025; Siciliano et al., 2008). They are increasingly used for perception (Gadre et al., 2023), task planning (Zitkovich et al., 2023; Driess et al., 2023), and end-to-end visuomotor control (Kim et al., 2024; Black et al., 2025), enabling open- world semantic reasoning and cross-task generalization that push robots beyo",
+      "date": "2026-09-29",
+      "url": "https://proceedings.mlr.press/v306/kim26cb.html",
+      "abstract": "The integration of foundation models (FMs) into robotics has accelerated real-world deployment, while introducing new safety challenges arising from open-ended semantic reasoning and embodied physical action. These challenges require safety notions beyond physical constraint satisfaction. In this position paper, we characterize FM-enabled robot safety along three dimensions: action safety (physical feasibility and constraint compliance), decision safety (semantic and contextual appropriateness), and human-centered safety (conformance to human intent, norms, and expectations). We argue that existing approaches, including static verification, monolithic controllers, and end-to-end learned policies, are insufficient in settings where tasks, environments, and human expectations are open-ended, long-tailed, and subject to adaptation over time. To address this gap, we propose modular safety guardrails, consisting of monitoring (evaluation) and intervention layers, as an architectural foundation for comprehensive safety across the autonomy stack. Beyond modularity, we highlight possible cross-layer co-design opportunities through representation alignment and conservatism allocation to enable faster, less conservative, and more effective safety enforcement. We call on the community to explore richer guardrail modules and principled co-design strategies to advance safe real-world physical AI deployment.",
       "reading": "Targeted methods / results",
-      "status": "Published / preprint source",
+      "status": "Published conference paper",
       "source_kind": "Research source",
-      "basis": "Method note from the cited public source; the agenda connection is an analytical interpretation."
+      "basis": "Method note from the cited public source; the agenda connection is an analytical interpretation.",
+      "venue": "International Conference on Machine Learning"
     },
     {
       "id": "paper-connectivity_full",
@@ -2331,13 +2332,15 @@
         "Yiwei Lyu",
         "Wenhao Luo"
       ],
-      "date": "",
-      "url": "https://roboticsproceedings.org/rss22/p043.pdf",
-      "abstract": "—Connectivity maintenance is critical for networked robot teams to exchange information and coordinate actions, yet enforcing persistent global connectivity can be unnecessarily restrictive when communication ranges are limited and teams op- erate at scale. In practice, robots must be allowed to temporarily disconnect in order to spread out efﬁciently, and then deliberately reconﬁgure their motions to achieve local reconnection and main- tain time-aggregated connectivity , enabling information to ﬂow across the team over a window of time. In this paper, we propose a novel motion coordination framework for robots to maintain time-aggregated connectivity while progressing to their individual goals. Built as a modular layer on top of robots’ nominal motion plans, the framework encompasses (a) a time-window aggregated minimum spanning tree (TW A-MST) approach to dynamically decide which robot pairs should reconnect and when, and (b) a novel notion of adaptive prescribed-time control barrier functions (adaptive PT-CBF) that enforce reconnection through motion reconﬁguration. This allows robots to follow their nominal plans while minimally adjusting motions to ensure time-aggregated connectivity over a prescribed time horizon. We provide both theoretical analysis and experimental results to demonstrate the effectiveness of the proposed methods. Project website is available at https://wenhaol.github.io/Time Aggregated Connectivity. I. I NTRODUCTION Multi-robot systems are efﬁcient in spatially distributed mis- sions, e.g., search-and-rescue, exploration, and environmental monitoring, where they can share information and make col- lective decisions within a multi-robot communication network. Ensuring information ﬂow across the robot teams is often addressed by enforcing persistent global connectivity , which requires robots to coordinate motions and remain in a single connected component at all time [1]. While effective, this often yields conservative motion behaviors that conﬂict with spatial coverage and task progress, making them particularly inefﬁcient for dispersing robots in challenging environments. In practice, many multi-robot missions do not require continuous team-wide communication. Instead, periodic syn- chronization can be sufﬁcient to maintain coordination and situational awareness as information propagates throughout the whole team within a period of",
+      "date": "2026-07-13",
+      "url": "https://roboticsproceedings.org/rss22/p043.html",
+      "abstract": "",
       "reading": "Abstract and metadata",
-      "status": "Published / preprint source",
+      "status": "Published conference paper",
       "source_kind": "Research source",
-      "basis": "Method note from the cited public source; the agenda connection is an analytical interpretation."
+      "basis": "Method note from the cited public source; the agenda connection is an analytical interpretation.",
+      "venue": "Robotics: Science and Systems XXII",
+      "doi": "10.15607/RSS.2026.XXII.043"
     },
     {
       "id": "paper-identification_review",
@@ -5255,7 +5258,7 @@
       "kind": "Includes",
       "reason": "Distinguishes action, decision and human-centered safety, and proposes monitoring and intervention across the autonomy stack.",
       "basis": "Source-based classification",
-      "url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/kim26cb/kim26cb.pdf"
+      "url": "https://proceedings.mlr.press/v306/kim26cb.html"
     },
     {
       "id": "e154",
@@ -5264,7 +5267,7 @@
       "kind": "Coauthored",
       "reason": "Yiwei Lyu appears in the cited author metadata.",
       "basis": "Verified author record",
-      "url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/kim26cb/kim26cb.pdf"
+      "url": "https://proceedings.mlr.press/v306/kim26cb.html"
     },
     {
       "id": "e155",
@@ -5273,7 +5276,7 @@
       "kind": "Coauthored",
       "reason": "Minghui Zheng appears in the cited author metadata.",
       "basis": "Verified author record",
-      "url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/kim26cb/kim26cb.pdf"
+      "url": "https://proceedings.mlr.press/v306/kim26cb.html"
     },
     {
       "id": "e156",
@@ -5282,7 +5285,7 @@
       "kind": "Coauthored",
       "reason": "Yan Gu appears in the cited author metadata.",
       "basis": "Verified author record",
-      "url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/kim26cb/kim26cb.pdf"
+      "url": "https://proceedings.mlr.press/v306/kim26cb.html"
     },
     {
       "id": "e157",
@@ -5291,7 +5294,7 @@
       "kind": "Includes",
       "reason": "Time-window network connectivity permits temporary disconnection while retaining future information exchange.",
       "basis": "Source-based classification",
-      "url": "https://roboticsproceedings.org/rss22/p043.pdf"
+      "url": "https://roboticsproceedings.org/rss22/p043.html"
     },
     {
       "id": "e158",
@@ -5300,7 +5303,7 @@
       "kind": "Coauthored",
       "reason": "Yiwei Lyu appears in the cited author metadata.",
       "basis": "Verified author record",
-      "url": "https://roboticsproceedings.org/rss22/p043.pdf"
+      "url": "https://roboticsproceedings.org/rss22/p043.html"
     },
     {
       "id": "e159",
@@ -5309,7 +5312,7 @@
       "kind": "Coauthored",
       "reason": "Wenhao Luo appears in the cited author metadata.",
       "basis": "Verified author record",
-      "url": "https://roboticsproceedings.org/rss22/p043.pdf"
+      "url": "https://roboticsproceedings.org/rss22/p043.html"
     },
     {
       "id": "e160",
@@ -6416,7 +6419,7 @@
       "kind": "Human-centered execution",
       "reason": "A systems direction for feeding execution evidence back into skill selection and planning.",
       "basis": "Analytical connection; not a claim of collaboration",
-      "url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/kim26cb/kim26cb.pdf"
+      "url": "https://proceedings.mlr.press/v306/kim26cb.html"
     },
     {
       "id": "e283",

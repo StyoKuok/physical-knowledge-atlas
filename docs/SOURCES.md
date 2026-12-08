@@ -852,9 +852,9 @@ Which actions remain executable?
 
 ### Modular guardrails position
 
-**[Position: Modular Safety Guardrails Are Necessary for Foundation-Model-Enabled Robots in the Real World](https://raw.githubusercontent.com/mlresearch/v306/main/assets/kim26cb/kim26cb.pdf)**
+**[Position: Modular Safety Guardrails Are Necessary for Foundation-Model-Enabled Robots in the Real World](https://proceedings.mlr.press/v306/kim26cb.html)**
 
-Joonkyung Kim, Wenxi Chen, Davood Soleymanzadeh, Yi Ding, Xiangbo Gao, Zhengzhong Tu, Ruqi Zhang, Fan Fei, Sushant Veer, Yiwei Lyu, Minghui Zheng, Yan Gu · 
+Joonkyung Kim, Wenxi Chen, Davood Soleymanzadeh, Yi Ding, Xiangbo Gao, Zhengzhong Tu, Ruqi Zhang, Fan Fei, Sushant Veer, Yiwei Lyu, Minghui Zheng, Yan Gu · 2026-09-29 · International Conference on Machine Learning
 
 **Method:** Distinguishes action, decision and human-centered safety, and proposes monitoring and intervention across the autonomy stack.
 
@@ -866,9 +866,9 @@ Joonkyung Kim, Wenxi Chen, Davood Soleymanzadeh, Yi Ding, Xiangbo Gao, Zhengzhon
 
 ### Time-aggregated connectivity
 
-**[Time-Aggregated Connectivity Maintenance for Multi-Robot Networks](https://roboticsproceedings.org/rss22/p043.pdf)**
+**[Time-Aggregated Connectivity Maintenance for Multi-Robot Networks](https://roboticsproceedings.org/rss22/p043.html)**
 
-Hao Liu, Yupeng Yang, Yanze Zhang, Yiwei Lyu, Wenhao Luo · 
+Hao Liu, Yupeng Yang, Yanze Zhang, Yiwei Lyu, Wenhao Luo · 2026-07-13 · Robotics: Science and Systems XXII
 
 **Method:** Time-window network connectivity permits temporary disconnection while retaining future information exchange.
 
