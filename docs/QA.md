@@ -21,4 +21,10 @@ Exercised the final four-level introduction in headless Microsoft Edge on Window
 
 ## Visual review
 
+### Interaction update verification
+
+The updated app passed `npm run check`, `npm run build` and a headless Edge interaction pass on 9 December 2026. The pass verified all four tour steps, Back and Skip controls, persistent tour completion, removal of the header attribution, three Yiwei research-line nodes, retained verified coauthorship edges, the four-layer Safety lens toggle, source-figure lightbox navigation and Escape dismissal. At 390 × 844, document width equalled viewport width; no page-level JavaScript errors were observed. Desktop and mobile screenshots were inspected. The media index covers 80 of 110 papers with 302 source figures; unavailable external images have an explicit fallback.
+
+The production build completes with the existing large-chunk advisory and third-party module-directive warnings.
+
 Inspected opening, each depth level, representative-paper reading, full network and mobile screenshots. The introduction reduces initial information load while retaining arbitrary dragging and the complete source collection. Reading coverage and analytical boundaries remain visible alongside original sources.

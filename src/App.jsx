@@ -14,6 +14,7 @@ import {
 } from "@xyflow/react";
 import { source, records, tree, ancestors, descendants, findRecord, initialExpanded, layout, nodeKinds } from "./map-data";
 import NetworkCanvas from "./NetworkCanvas";
+import PaperFigures from "./PaperFigures";
 
 const readLocal = (key, fallback) => {
   try {
@@ -133,6 +134,7 @@ function Section({ title, children }) {
 }
 function RecordDetails({ item, edge, navigate, close }) {
   const r = records.get(item?.record),
+    detail = r || item,
     related = r ? source.edges.filter((e) => (e.source === r.id || e.target === r.id) && e.kind !== "Includes" && e.kind !== "Develops into") : [];
   if (!item && !edge) return null;
   return (
@@ -174,6 +176,7 @@ function RecordDetails({ item, edge, navigate, close }) {
               <Section title="The method and what it establishes">{r.method}</Section>
               <Section title="Where the claim stops">{r.boundary}</Section>
               <Section title="Connection to the agenda">{r.connection}</Section>
+              <PaperFigures paperId={r.id} />
               <details>
                 <summary>Original abstract & source record</summary>
                 <p>{r.abstract || "Follow the original source for its full abstract."}</p>
@@ -188,10 +191,10 @@ function RecordDetails({ item, edge, navigate, close }) {
             </>
           ) : (
             <>
-              <Section title={r?.type === "agenda" ? "Proposed investigation" : "Research reasoning"}>{r?.method}</Section>
-              <Section title="Technical interfaces">{r?.stack || r?.subtitle}</Section>
-              <Section title="How it can be tested">{r?.evidence}</Section>
-              <Section title="Conditions and alternatives">{r?.boundary}</Section>
+              <Section title={detail?.type === "agenda" ? "Proposed investigation" : "Research reasoning"}>{detail?.method || detail?.note}</Section>
+              <Section title="Technical interfaces">{detail?.stack || detail?.subtitle}</Section>
+              <Section title="How it can be tested">{detail?.evidence || detail?.connection}</Section>
+              <Section title="Conditions and alternatives">{detail?.boundary}</Section>
             </>
           )}
           {r?.url && (
@@ -263,6 +266,13 @@ export default function App() {
   const searchRef = useRef(),
     dragRef = useRef(),
     initialized = useRef(false);
+  const closeGuide = () => {
+    localStorage.setItem("atlas-intro-tour-v1", "done");
+    setGuide(-1);
+  };
+  useEffect(() => {
+    if (!initial && !localStorage.getItem("atlas-intro-tour-v1")) setGuide(0);
+  }, [initial]);
   const base = useMemo(() => layout(expanded, offsets), [expanded, offsets]);
   const toggle = useCallback(
     (id) =>
@@ -457,39 +467,34 @@ export default function App() {
   );
   const guideSteps = [
     [
-      "One question, four investigations",
-      "The center asks how interaction becomes physical knowledge useful for new actions. The four agenda branches develop structure, evidence, planning and reuse.",
-      "agenda",
+      "Begin with the research question",
+      "Start from a decision a robot must make. The four routes ask what a useful prediction preserves, which evidence is worth acquiring, whether an action remains executable, and what experience should be retained.",
+      null,
     ],
     [
-      "History is available. Is it being used?",
-      "Magnetic navigation connects world-model learning with controlled context diagnostics. Its internal route distinguishes modeling choices and the interpretation of performance gains.",
-      findRecord("project-magnetic").id,
+      "Reveal the technical landscape",
+      "Move from the question to the methods and fields that make it testable. Each branch represents a technical route; overlapping safety concerns remain visible as cross-cutting evidence rather than being mistaken for a single field.",
+      "cluster-physical",
     ],
     [
-      "Prediction and choice are different tests",
-      "VPS restores the same state for candidate continuations. Open its steps to follow the construction, comparisons and next research question.",
-      findRecord("project-vps").id,
+      "Connect research lines and projects",
+      "Yiwei Lyu sits between the agenda and her research directions. Expand her node to follow distinct lines, then inspect paper links to distinguish verified authorship from the atlas's analytical connections.",
+      "person-yiwei",
     ],
     [
-      "Ask what observations support",
-      "ObjectTwin and sparse physical reconstruction connect uncertain geometry and physical evidence to the value of another observation.",
-      findRecord("project-objecttwin").id,
-    ],
-    [
-      "Follow methods across a research line",
-      "Yiwei Lyu’s information, capability and predictive-model work are organized by scientific questions. Related recent collaborator work enters through its direction.",
-      "lab",
-    ],
-    [
-      "Return to the doctoral agenda",
-      "Each study has a proposed method, evaluation and failure condition. Cross-links connect preparation and literature to the research question they support.",
-      "agenda",
+      "Inspect papers and visual evidence",
+      "Open a paper to read its method, limits and connection to the agenda. Where the original source provides figures, the paper panel lets you inspect them with captions and follow the source directly.",
+      source.nodes.find((n) => n.type === "paper" && n.key === "retrospective")?.id || null,
     ],
   ];
   const stepGuide = (index) => {
+    setMode("network");
     setGuide(index);
-    navigate(guideSteps[index][2]);
+    setSelected(null);
+    setSelectedEdge(null);
+    setExtraRecord(null);
+    window.NETWORK?.setPath("consequences");
+    window.NETWORK?.setChapter(index);
   };
   useEffect(() => {
     const fn = (e) => {
@@ -503,12 +508,12 @@ export default function App() {
         setHelp(false);
         setSelected(null);
         setSelectedEdge(null);
-        setGuide(-1);
+        if (guide >= 0) closeGuide();
       }
     };
     window.addEventListener("keydown", fn);
     return () => window.removeEventListener("keydown", fn);
-  }, []);
+  }, [guide]);
   useEffect(() => {
     window.ATLAS = {
       tree,
@@ -536,7 +541,7 @@ export default function App() {
         <button className="brand" onClick={() => fitView({ padding: 0.16, maxZoom: 1.1, duration: reduced ? 0 : 400 })}>
           <span className="brand-icon">↗</span>
           <span>
-            Physical Knowledge Atlas<small>Zhenghe Guo · research through its relationships</small>
+            Physical Knowledge Atlas
           </span>
         </button>
         <div className="search">
@@ -644,12 +649,13 @@ export default function App() {
         {mode === "network" ? (
           <NetworkCanvas
             requestedId={extraRecord?.record || tree.get(selected)?.record || (selected === "root" ? "root" : null)}
-            guideId={guide >= 0 ? tree.get(guideSteps[guide][2])?.record || (guideSteps[guide][2] === "lab" ? "person-yiwei" : "aim-learn") : null}
+            tourStep={guide >= 0 ? guide : null}
+            guideId={guide >= 0 ? guideSteps[guide][2] : null}
             onSelect={(r) => {
               const item = r.id === "root" ? tree.get("root") : findRecord(r.id);
               if (item) navigate(item.id, false);
               else {
-                setExtraRecord({ id: r.id, label: r.label, record: r.id, children: [], color: "#466d91" });
+                setExtraRecord({ ...r, children: [], color: "#466d91" });
                 setSelected(null);
                 setSelectedEdge(null);
               }
@@ -722,24 +728,28 @@ export default function App() {
           }}
         />
         {guide >= 0 && (
-          <aside className="guide-panel">
-            <button className="guide-close" onClick={() => setGuide(-1)}>
-              ×
-            </button>
-            <small>
-              READ THE MAP · {guide + 1} / {guideSteps.length}
-            </small>
-            <h2>{guideSteps[guide][0]}</h2>
-            <p>{guideSteps[guide][1]}</p>
-            <div>
-              <button disabled={guide === 0} onClick={() => stepGuide(guide - 1)}>
-                ← Back
-              </button>
-              <button onClick={() => (guide === guideSteps.length - 1 ? setGuide(-1) : stepGuide(guide + 1))}>
-                {guide === guideSteps.length - 1 ? "Explore freely" : "Next →"}
-              </button>
-            </div>
-          </aside>
+          <div className="tour-backdrop" onClick={closeGuide}>
+            <aside className="tour-panel" role="dialog" aria-modal="true" aria-labelledby="tour-title" onClick={(e) => e.stopPropagation()}>
+              <button className="tour-close" aria-label="Close introduction" onClick={closeGuide}>×</button>
+              <div className="tour-progress" aria-label={`Step ${guide + 1} of ${guideSteps.length}`}>
+                <span>RESEARCH ATLAS</span>
+                <strong>0{guide + 1}<i> / 0{guideSteps.length}</i></strong>
+                <div>{guideSteps.map((_, i) => <b key={i} className={i <= guide ? "complete" : ""} />)}</div>
+              </div>
+              <small className="tour-kicker">STEP 0{guide + 1}</small>
+              <h2 id="tour-title">{guideSteps[guide][0]}</h2>
+              <p>{guideSteps[guide][1]}</p>
+              <div className="tour-actions">
+                <button className="tour-skip" onClick={closeGuide}>Skip tour</button>
+                <div>
+                  <button disabled={guide === 0} onClick={() => stepGuide(guide - 1)}>Back</button>
+                  <button className="tour-next" onClick={() => guide === guideSteps.length - 1 ? closeGuide() : stepGuide(guide + 1)}>
+                    {guide === guideSteps.length - 1 ? "Explore map" : "Next step"} <span>→</span>
+                  </button>
+                </div>
+              </div>
+            </aside>
+          </div>
         )}
       </main>
       <footer>

@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import ForceGraph2D from "react-force-graph-2d";
 import { forceCollide } from "d3-force";
-import { source, records } from "./map-data";
+import { source, records, tree } from "./map-data";
 import { paths, pathRecords, pathPaperIds } from "./research-paths";
 
 const colors = {
@@ -13,6 +13,9 @@ const colors = {
   stage: "#62836d",
   person: "#668ba7",
   question: "#8c7f67",
+  researchLine: "#6e8990",
+  safetyLens: "#9a5d4c",
+  safetyLayer: "#b17a58",
 };
 const root = {
   id: "root",
@@ -23,7 +26,63 @@ const root = {
     "What must robots learn from interaction, which evidence should they acquire, how should predictions guide executable actions, and what knowledge can be reused?",
 };
 const coreIds = new Set(["root", "person-yiwei", ...source.nodes.filter((n) => ["project", "cluster", "agenda"].includes(n.type)).map((n) => n.id)]);
-const radius = (n) => ({ root: 45, agenda: 17, cluster: 20, project: 10, paper: 4.5, stage: 7, person: 10, question: 20 })[n.type] || 7;
+const radius = (n) => ({ root: 45, agenda: 17, cluster: 20, project: 10, paper: 4.5, stage: 7, person: 10, question: 20, researchLine: 13, safetyLens: 19, safetyLayer: 14 })[n.type] || 7;
+const yiweiLines = ["information", "execution", "prediction"].map((key) => {
+  const route = tree.get("lab/" + key);
+  return {
+    id: "yiwei-line-" + key,
+    type: "researchLine",
+    label: route.label,
+    title: route.label,
+    method: route.note,
+    note: "An analytical reading line assembled from paper methods and source author records. It is not an official laboratory taxonomy.",
+    paperIds: route.children.map((id) => tree.get(id)?.record).filter(Boolean),
+  };
+});
+const yiweiLineMap = new Map(yiweiLines.map((line) => [line.id, line]));
+const safetyLayers = [
+  {
+    id: "safety-belief",
+    type: "safetyLayer",
+    label: "Uncertainty & information",
+    method: "How should uncertainty affect information gathering and the decision to act?",
+    note: "Cross-cutting analytical view. The papers keep their primary field classifications and source-authored claims.",
+    paperKeys: ["clarity_probe", "safe_exploration_gp", "conformal_risk"],
+  },
+  {
+    id: "safety-constraints",
+    type: "safetyLayer",
+    label: "Risk constraints & admissible actions",
+    method: "Which candidate actions satisfy explicit risk or control constraints under the method's assumptions?",
+    note: "This layer groups constraint mechanisms across planning and interactive control; it does not imply one shared guarantee.",
+    paperKeys: ["clarity_probe", "capability", "world_psf"],
+  },
+  {
+    id: "safety-recovery",
+    type: "safetyLayer",
+    label: "Backup & recoverability",
+    method: "Does the selected action preserve access to a stated fallback or recovery continuation?",
+    note: "Recovery claims depend on the paper's dynamics, actuation, terminal and backup assumptions.",
+    paperKeys: ["backup", "world_psf"],
+  },
+  {
+    id: "safety-learning",
+    type: "safetyLayer",
+    label: "Safe exploration & learning",
+    method: "How can interaction acquire useful information while respecting a defined safe set or risk condition?",
+    note: "The included methods use different assumptions and safety definitions; compare their stated guarantees at the paper level.",
+    paperKeys: ["safe_exploration_gp", "clarity_probe"],
+  },
+];
+const safetyLayerMap = new Map(safetyLayers.map((layer) => [layer.id, { ...layer, paperIds: layer.paperKeys.map((key) => source.nodes.find((n) => n.type === "paper" && n.key === key)?.id).filter(Boolean) }]));
+const safetyHub = {
+  id: "safety-lens",
+  type: "safetyLens",
+  label: "Safety across the agenda",
+  title: "Safety across the agenda",
+  method: "Safety appears at several distinct interfaces: uncertainty and information, risk constraints, backup recoverability, and safe exploration.",
+  note: "This is a cross-cutting analytical lens, not a separate paper cluster. Each paper remains connected to its source-defined primary field.",
+};
 function splitLabel(text, max = 23) {
   const rows = [""];
   for (const word of text.split(/\s+/)) {
@@ -39,7 +98,7 @@ const stored = () => {
     return {};
   }
 };
-export default function NetworkCanvas({ onSelect, onEdgeSelect, requestedId, guideId }) {
+export default function NetworkCanvas({ onSelect, onEdgeSelect, requestedId, guideId, tourStep }) {
   const area = useRef(),
     fg = useRef(),
     positions = useRef(stored()),
@@ -54,14 +113,25 @@ export default function NetworkCanvas({ onSelect, onEdgeSelect, requestedId, gui
     [introOpen, setIntroOpen] = useState(true);
   const currentPath = paths.find((p) => p.id === pathId);
   const steps = ["Research questions", "Technical landscape", "Research connections", "Papers & evidence"];
-  const lookup = (id) => (id === "root" ? root : pathRecords.find((p) => p.id === id) || records.get(id));
+  const lookup = (id) =>
+    id === "root" ? root : id === safetyHub.id ? safetyHub : safetyLayerMap.get(id) || yiweiLineMap.get(id) || pathRecords.find((p) => p.id === id) || records.get(id);
   const [size, setSize] = useState({ width: 1000, height: 700 }),
     [expanded, setExpanded] = useState(new Set()),
     [hover, setHover] = useState(null),
     [selected, setSelected] = useState(null),
     [all, setAll] = useState(false),
+    [safetyLens, setSafetyLens] = useState(false),
     [frozen, setFrozen] = useState(false),
     [tip, setTip] = useState(null);
+  useEffect(() => {
+    if (tourStep == null) return;
+    setPathId("consequences");
+    setChapter(tourStep);
+    setAll(false);
+    setHover(null);
+    setSelected(null);
+    fitOnce.current = false;
+  }, [tourStep]);
   useEffect(() => {
     const observer = new ResizeObserver((entries) => {
       const b = entries[0].contentRect;
@@ -86,6 +156,7 @@ export default function NetworkCanvas({ onSelect, onEdgeSelect, requestedId, gui
             ]
     );
     if (chapter === 3) pathPaperIds(currentPath).forEach((id) => ids.add(id));
+    if (safetyLens) ids.add(safetyHub.id);
     if (all) {
       coreIds.forEach((id) => ids.add(id));
       pathRecords.forEach((n) => ids.add(n.id));
@@ -95,7 +166,16 @@ export default function NetworkCanvas({ onSelect, onEdgeSelect, requestedId, gui
       const r = lookup(id);
       if (r?.type === "cluster") source.nodes.filter((n) => n.type === "paper" && n.cluster === r.cluster).forEach((n) => ids.add(n.id));
       if (r?.stages) r.stages.forEach((id) => ids.add(id));
-      if (r?.type === "person") source.edges.filter((e) => e.source === id && e.kind === "Coauthored").forEach((e) => ids.add(e.target));
+      if (id === "person-yiwei") yiweiLines.forEach((line) => ids.add(line.id));
+      else if (r?.type === "person") source.edges.filter((e) => e.source === id && e.kind === "Coauthored").forEach((e) => ids.add(e.target));
+      if (yiweiLineMap.has(id)) yiweiLineMap.get(id).paperIds.forEach((paperId) => ids.add(paperId));
+      if (safetyLens && id === safetyHub.id) safetyLayers.forEach((layer) => ids.add(layer.id));
+      if (safetyLens && safetyLayerMap.has(id))
+        safetyLayerMap.get(id).paperIds.forEach((paperId) => {
+          ids.add(paperId);
+          const paper = records.get(paperId);
+          if (paper?.cluster) ids.add("cluster-" + paper.cluster);
+        });
       if (r?.type === "question") {
         const p = paths.find((p) => "question-" + p.id === id);
         p.fields.forEach((c) => ids.add("cluster-" + c));
@@ -138,6 +218,19 @@ export default function NetworkCanvas({ onSelect, onEdgeSelect, requestedId, gui
       })
       .filter(Boolean);
     const links = source.edges.filter((e) => ids.has(e.source) && ids.has(e.target)).map((e) => ({ ...e, source: e.source, target: e.target }));
+    yiweiLines.forEach((line) => {
+      if (ids.has("person-yiwei") && ids.has(line.id))
+        links.push({ id: "analysis-" + line.id, source: "person-yiwei", target: line.id, kind: "Analytical research line", reason: line.note, basis: "Editorial synthesis; verified coauthorship remains represented by the separate source author edges." });
+      if (ids.has(line.id))
+        line.paperIds.filter((id) => ids.has(id)).forEach((id) => links.push({ id: line.id + "-paper-" + id, source: line.id, target: id, kind: "Analytical grouping", reason: line.method, basis: "Curated reading route based on paper topics and methods; not an official lab taxonomy." }));
+    });
+    if (safetyLens && ids.has(safetyHub.id)) {
+      safetyLayers.forEach((layer) => {
+        const resolved = safetyLayerMap.get(layer.id);
+        if (ids.has(layer.id)) links.push({ id: "safety-hub-" + layer.id, source: safetyHub.id, target: layer.id, kind: "Cross-cutting safety lens", reason: layer.method, basis: "Analytical lens across source-defined fields." });
+        if (ids.has(layer.id)) resolved.paperIds.filter((id) => ids.has(id)).forEach((id) => links.push({ id: layer.id + "-paper-" + id, source: layer.id, target: id, kind: "Safety analysis", reason: layer.method, basis: "Cross-cutting analytical grouping; not the paper's primary classification or a claim of a shared guarantee." }));
+      });
+    }
     source.nodes
       .filter((n) => n.type === "agenda" && ids.has(n.id))
       .forEach((n) =>
@@ -205,7 +298,7 @@ export default function NetworkCanvas({ onSelect, onEdgeSelect, requestedId, gui
           );
       });
     return { nodes: ns, links };
-  }, [expanded, all, requestedId, chapter, pathId]);
+  }, [expanded, all, safetyLens, requestedId, chapter, pathId]);
   const endpoint = (n) => (typeof n === "object" ? n.id : n);
   const focus = hover || selected || requestedId;
   const neighbors = useMemo(() => {
@@ -274,6 +367,16 @@ export default function NetworkCanvas({ onSelect, onEdgeSelect, requestedId, gui
     }
   }, [guideId]);
   const activate = (node, event) => {
+    const p = fg.current.screen2GraphCoords(event.offsetX, event.offsetY),
+      badge = childrenCount(node) > 0,
+      target = badge ? badgePosition(node) : null,
+      onBadge = badge && Math.hypot(p.x - target.x, p.y - target.y) <= target.radius * 1.65;
+    const double = lastClick.current.id === node.id && Date.now() - lastClick.current.time < 320;
+    lastClick.current = { id: node.id, time: Date.now() };
+    if (onBadge || double) {
+      toggle(node.id);
+      return;
+    }
     if (node.type === "question") {
       setPathId(node.id.slice(9));
       setChapter((c) => Math.max(1, c));
@@ -281,25 +384,24 @@ export default function NetworkCanvas({ onSelect, onEdgeSelect, requestedId, gui
       fitOnce.current = false;
       return;
     }
-    const p = fg.current.screen2GraphCoords(event.offsetX, event.offsetY),
-      r = radius(node),
-      badge = childrenCount(node) > 0 && Math.hypot(p.x - node.x - r - 11, p.y - node.y + r + 3) < 14;
-    const double = lastClick.current.id === node.id && Date.now() - lastClick.current.time < 320;
-    lastClick.current = { id: node.id, time: Date.now() };
-    if (badge || double) {
-      toggle(node.id);
-      return;
-    }
     setSelected(node.id);
     onSelect(node);
   };
   function childrenCount(n) {
     if (n.type === "question") return paths.find((p) => "question-" + p.id === n.id).fields.length;
+    if (n.type === "safetyLens") return safetyLayers.length;
+    if (n.type === "safetyLayer") return safetyLayerMap.get(n.id)?.paperIds.length || 0;
+    if (n.type === "researchLine") return n.paperIds.length;
     if (n.type === "cluster") return source.nodes.filter((p) => p.type === "paper" && p.cluster === n.cluster).length;
     if (n.stages) return n.stages.length;
-    if (n.type === "person") return source.edges.filter((e) => e.source === n.id && e.kind === "Coauthored").length;
+    if (n.type === "person") return n.id === "person-yiwei" ? yiweiLines.length : source.edges.filter((e) => e.source === n.id && e.kind === "Coauthored").length;
     if (n.type === "paper") return source.edges.filter((e) => e.source === n.id || e.target === n.id).length;
     return 0;
+  }
+  function badgePosition(n, scale = fg.current?.zoom() || 1) {
+    const near = pointer.current ? Math.max(0, 1 - Math.hypot(n.x - pointer.current.x, n.y - pointer.current.y) / (130 / scale)) : 0;
+    const rr = radius(n) * (n.id === focus ? 1.45 : 1 + near * 0.35);
+    return { x: n.x + rr + 11 / scale, y: n.y - rr + 3 / scale, radius: 8 / scale };
   }
   const paint = (n, ctx, scale) => {
     const r = radius(n),
@@ -324,11 +426,10 @@ export default function NetworkCanvas({ onSelect, onEdgeSelect, requestedId, gui
     ctx.lineWidth = chosen ? 2 / scale : 1 / scale;
     ctx.stroke();
     const count = childrenCount(n);
-    if (count && n.type !== "paper") {
-      const x = n.x + rr + 11 / scale,
-        y = n.y - rr + 3 / scale;
+    if (count) {
+      const { x, y, radius: badgeRadius } = badgePosition(n, scale);
       ctx.beginPath();
-      ctx.arc(x, y, 8 / scale, 0, Math.PI * 2);
+      ctx.arc(x, y, badgeRadius, 0, Math.PI * 2);
       ctx.fillStyle = "#fffdf7";
       ctx.fill();
       ctx.strokeStyle = colors[n.type];
@@ -355,6 +456,9 @@ export default function NetworkCanvas({ onSelect, onEdgeSelect, requestedId, gui
       n.type === "agenda" ||
       n.type === "cluster" ||
       n.type === "project" ||
+      n.type === "researchLine" ||
+      n.type === "safetyLens" ||
+      n.type === "safetyLayer" ||
       (n.type === "person" && !neighbors) ||
       (n.type === "paper" && chosen) ||
       (n.type === "stage" && connected);
@@ -398,9 +502,12 @@ export default function NetworkCanvas({ onSelect, onEdgeSelect, requestedId, gui
       graphToScreen: (x, y) => fg.current.graph2ScreenCoords(x, y),
       screenToGraph: (x, y) => fg.current.screen2GraphCoords(x, y),
       fit: () => fg.current.zoomToFit(400, 90),
+      zoom: (scale) => scale == null ? fg.current.zoom() : fg.current.zoom(scale, 0),
+      badge: (id) => badgePosition(pool.current.get(id)),
+      getExpanded: () => [...expanded],
       positions: () => positions.current,
     };
-  }, [graph, toggle, chapter]);
+  }, [graph, toggle, chapter, expanded, focus]);
   return (
     <div className={`network-experience ${introOpen ? "" : "intro-hidden"}`}>
       <aside className="research-introduction">
@@ -546,6 +653,7 @@ export default function NetworkCanvas({ onSelect, onEdgeSelect, requestedId, gui
             neighbors ? (neighbors.has(endpoint(e.source)) && neighbors.has(endpoint(e.target)) ? "#a17b58aa" : "#81907c10") : "#8a9a7c45"
           }
           linkWidth={(e) => (e.kind === "Includes" ? 0.5 : 1)}
+          linkLineDash={(e) => /Analytical|Safety analysis|safety lens/.test(e.kind) ? [4, 4] : null}
           linkCurvature={0.12}
           linkDirectionalArrowLength={(e) => (focus && (endpoint(e.source) === focus || endpoint(e.target) === focus) ? 3 : 0)}
           linkDirectionalArrowRelPos={1}
@@ -553,14 +661,15 @@ export default function NetworkCanvas({ onSelect, onEdgeSelect, requestedId, gui
           linkDirectionalParticleWidth={1.5}
           linkDirectionalParticleSpeed={0.003}
           nodePointerAreaPaint={(n, color, ctx) => {
-            const r = radius(n);
+            const scale = fg.current?.zoom() || 1,
+              badge = badgePosition(n, scale);
             ctx.fillStyle = color;
             ctx.beginPath();
-            ctx.arc(n.x, n.y, r + 7, 0, Math.PI * 2);
+            ctx.arc(n.x, n.y, radius(n) + 7 / scale, 0, Math.PI * 2);
             ctx.fill();
             if (childrenCount(n)) {
               ctx.beginPath();
-              ctx.arc(n.x + r + 11, n.y - r + 3, 13, 0, Math.PI * 2);
+              ctx.arc(badge.x, badge.y, badge.radius * 1.65, 0, Math.PI * 2);
               ctx.fill();
             }
           }}
@@ -610,6 +719,14 @@ export default function NetworkCanvas({ onSelect, onEdgeSelect, requestedId, gui
           <button onClick={() => fg.current.zoomToFit(450, 100)}>Fit network</button>
           <button className={all ? "enabled" : ""} onClick={() => setAll(!all)}>
             {all ? "Gather papers" : "All 110 papers"}
+          </button>
+          <button
+            className={safetyLens ? "enabled" : ""}
+            aria-pressed={safetyLens}
+            title="Show safety evidence across uncertainty, constraints, recovery and safe exploration"
+            onClick={() => setSafetyLens((value) => !value)}
+          >
+            Safety lens
           </button>
           <button
             onClick={() => {

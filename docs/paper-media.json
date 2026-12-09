@@ -1,0 +1,2334 @@
+{
+  "paper-retrospective": {
+    "sourceUrl": "https://arxiv.org/html/2611.02073",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2611.02073/2611.02073v1/teaser.png",
+        "caption": "Fig. 1: Disturbance-aware retrieval. (a) Collision avoidance leaves the target blocked. (b) Direct retrieval topples a neighboring object. (c) Our method predicts contact-induced disturbance to plan retrieval through controlled contact, preserving stability of surrounding objects.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2611.02073#S1.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2611.02073/2611.02073v1/pip-3.png",
+        "caption": "Fig. 2: Pipeline Overview: Given object geometry and the current scene state, DARE propagates action-conditioned interactions over an object graph to predict scene evolution under candidate target motions. The resulting rollouts capture direct and indirect disturbances to surrounding objects, enabling the planner to select a retrieval trajectory that balances goal progress against collateral disturbance.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2611.02073#S2.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/2611.02073/2611.02073v1/img/corrector_figure.png",
+        "caption": "Fig. 3: Retrospective correction for long-horizon prediction. The corrector combines prior predictions with the observation mismatch at t15t_{15} (yellow) to estimate a corrected state t~11\\tilde{t}_{11}, the first step after the last observation t10t_{10}. Rerolling from it propagates the correction through the learned dynamics and initializes the next cycle, mitigating error drift.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2611.02073#S3.F3"
+      },
+      {
+        "url": "https://arxiv.org/html/2611.02073/2611.02073v1/img/e2_f3_corrector_tiles_paper.png",
+        "caption": "Fig. 4: Tabletop dynamics prediction under noise. Outlines in purple, light blue and dark blue, indicate predicted object poses in a held-out scene as the target (yellow) pushes through clutter. Uncorrected predictions drift (top), direct observation updates inherit noise (middle), and noise-trained correction maintains alignment with the objects (bottom).",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2611.02073#S3.F4"
+      }
+    ]
+  },
+  "paper-clarity_probe": {
+    "sourceUrl": "https://arxiv.org/html/2611.02240",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2611.02240/2611.02240v1/figures/method_ours.png",
+        "caption": "Fig. 1: Timestep-by-timestep overview of the proposed framework executing an unsignalized intersection crossing. Yellow and black denote the ego and human-driven vehicles, respectively; translucent silhouettes show past positions. Each row presents vehicle trajectories, the belief over the human characteristic θ\\theta summarized over cooperative, neutral, and aggressive regions, the safety-margin distribution with lower-tail CVaR0.05\\mathrm{CVaR}_{0.05}, clarity βk\\beta_{k}, and control effort. At t1=0.0t_{1}=0.0 s, the ego approaches the intersection with a nearly uniform belief over θ\\theta and a broad safety-margin distribution. Low clarity yields a large safety demand hsafe+κ⁡(1/βk−1)h_{\\text{safe}}+\\kappa(1/\\beta_{k}-1) in Eq. (7). At t2=1.3t_{2}=1.3 s, a cautious forward probe is followed by a shift toward an aggressive characteristic. The safety-margin distribution narrows and shifts left as the vehicles approach the conflict region, while clarity and control effort increase. At t3=2.6t_{3}=2.6 s, the belief further favors an aggressive characteristic. Increasing clarity reduces both the additional safety buffer and the information penalty Φ⁡(βk)=1−βk\\Phi(\\beta_{k})=1-\\beta_{k}, supporting a shift toward task execution. At t4=3.9t_{4}=3.9 s, the belief over θ\\theta is more concentrated and the safety-margin distribution becomes sharper as the crossing progresses. At t5=5.5t_{5}=5.5 s, the ego has cleared the intersection, with a narrow predicted safety-margin distribution and reduced control effort. The sequence illustrates how evolving belief confidence jointly shapes information-seeking and safety conservatism, supporting a transition from cautious probing to task execution without explicit mode switching.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2611.02240#S2.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2611.02240/2611.02240v1/figures/fig2_merge_scene.png",
+        "caption": "Fig. 2: Qualitative lane-merging comparison in a selected episode. Faded vehicles indicate historical poses, while solid vehicles show the states at lane-change completion. The proposed method is the only method that merges ahead of the cooperative human driver in this episode, achieving the shortest task completion time of 5.4 s. RA-MPPI, AIG-MPC, D-MPPI, and ID-SMPC merge behind the human, completing the task in 6.1 s, 5.8 s, 6.4 s, and 5.9 s, respectively.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2611.02240#S3.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/2611.02240/2611.02240v1/figures/fig3_scene.png",
+        "caption": "Fig. 3: Behavioral comparison across lane-merge runs (mean ±\\pm std). (a) Task progress: all methods achieve comparable route progress. (b) Clarity: the proposed method reaches higher reference-observer clarity than the baselines. (c) True safety margin: mean margins are initially similar but diverge near the merge region; the proposed method maintains a positive mean margin, while several baselines exhibit greater variability or reduced clearance. (d) Information gain: the proposed method exhibits a pronounced early peak followed by diminishing information gain as clarity increases, consistent with an early emphasis on information acquisition followed by task execution.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2611.02240#S3.F3"
+      },
+      {
+        "url": "https://arxiv.org/html/2611.02240/2611.02240v1/figures/fig4_scene.png",
+        "caption": "Fig. 4: CVaR barrier value versus clarity βk\\beta_{k} for each ablation variant, across all simulation runs. The proposed method concentrates in the high-clarity region while maintaining positive barrier values, illustrating the combination of belief refinement and safety preservation.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2611.02240#S3.F4"
+      }
+    ]
+  },
+  "paper-belief_probe": {
+    "sourceUrl": "https://arxiv.org/html/2602.14540",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2602.14540/2602.14540v2/our_method_2.png",
+        "caption": "Fig. 1: Overview of the lane-merging interaction between an autonomous ego vehicle and a human-driven vehicle, illustrating the evolution of hierarchical belief updates, CVaR-based risk assessment, control effort, and resulting trajectories from t1t_{1} to t5t_{5}. The progression shows how active probing and Bayesian updates refine intent inference from uncertain to cooperative, while control effort adapts to balance safety and efficiency. Specifically, the hierarchical belief update displays Bayesian updates integrating noisy observations and probing-induced responses, evolving from a uniform intent distribution at t1t_{1} to a concentrated cooperative belief at t5t_{5}. Instead of passively observing, the active probing controller at t2t_{2} demonstrates how probing actions intentionally change the interaction and belief state to reveal latent human intentions. The CVaR risk assessment curve illustrates how risk-aware control adjusts the vehicle’s aggressiveness and conservatism during the interaction by first rising and then falling over time steps. Lastly, the model’s ability to dynamically combine efficiency and safety is demonstrated by the way the adaptive control effort changes in response to inferred risk and intent certainty.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2602.14540#S4.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2602.14540/2602.14540v2/intersection.png",
+        "caption": "Fig. 2: Unsignaled four-way intersection. The ego shapes the crossing agent’s belief, leading it to yield.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2602.14540#S4.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/2602.14540/2602.14540v2/lane_merge_2.png",
+        "caption": "Fig. 3: Trajectory comparison across methods for the same lane merge scenario. AP-IH (brown), CC-MPC (pink), and AP-MP (blue) manage to merge but require longer times or more conservative maneuvers, while our method (yellow) merges more quickly and with smoother motion, reflecting the efficiency and risk-aware confidence of our planner.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2602.14540#S4.F3"
+      }
+    ]
+  },
+  "paper-backup": {
+    "sourceUrl": "https://arxiv.org/html/2610.41188",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2610.41188/2610.41188v1/fig_1_legend.png",
+        "caption": "(a) CA-BRF (Ours).",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2610.41188#S1.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2610.41188/2610.41188v1/fig_1_a_v2_small.png",
+        "caption": "(a) CA-BRF (Ours).",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2610.41188#S1.F1.sf1"
+      },
+      {
+        "url": "https://arxiv.org/html/2610.41188/2610.41188v1/fig_1_b_v2_small.png",
+        "caption": "(b) HOCBF only (Baseline).",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2610.41188#S1.F1.sf2"
+      },
+      {
+        "url": "https://arxiv.org/html/2610.41188/2610.41188v1/fig_1_c.png",
+        "caption": "(c) Backup first-layer margin Bi​jψB_{ij}^{\\psi} for the CL–FO pair (Ours).",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2610.41188#S1.F1.sf3"
+      }
+    ]
+  },
+  "paper-capability": {
+    "sourceUrl": "https://arxiv.org/html/2604.13245",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2604.13245/2604.13245v2/dialogue_v2.png",
+        "caption": "(a)",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2604.13245#S1.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2604.13245/2604.13245v2/dialogue_v2.png",
+        "caption": "(a)",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2604.13245#S1.F1.sf1"
+      },
+      {
+        "url": "https://arxiv.org/html/2604.13245/2604.13245v2/fig_b_acc.png",
+        "caption": "(b)",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2604.13245#S1.F1.sf2"
+      }
+    ]
+  },
+  "paper-graphcbf": {
+    "sourceUrl": "https://arxiv.org/html/2610.41214",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2610.41214/2610.41214v1/fig_1_draft_v7_opt.png",
+        "caption": "Figure 1: Qualitative trajectory comparison of zero-shot policy transfer to an unseen robot model in a 3.8​m×3.8​m3.8\\,\\mathrm{m}\\times 3.8\\,\\mathrm{m} workspace, where five robots navigate from randomly sampled starts to goals while avoiding three static obstacles (yellow boxes). A forward-only (FO) robot (purple), with motion capabilities different from those seen during training, is introduced only at evaluation. (a) Our capability-conditioned policy maintains safe trajectories with the unseen FO robot, while (b) baselines relying on discrete robot identities result in robot–robot or robot–obstacle collisions.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2610.41214#S1.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2610.41214/2610.41214v1/overview_draft_v10.png",
+        "caption": "Figure 2: Overview of the proposed CC-HGCBF framework. 1 Heterogeneous robot motion is mapped into a shared reference-point operational space. 2 The RCF represents each robot’s state-dependent finite-horizon motion capability in this common space. 3 These capability features are embedded into the local interaction graph and incorporated into neighboring robots’ safety reasoning through graph message passing. 4 The shared barrier and decentralized policy are jointly trained using proactive safety labeling and neural CBF-QP supervision. 5 During decentralized execution, each robot constructs its local capability-conditioned graph and applies the learned policy through its model-specific control interface.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2610.41214#S2.F2.fig1"
+      },
+      {
+        "url": "https://arxiv.org/html/2610.41214/2610.41214v1/training_v2.png",
+        "caption": "(a) State-dependent RCF examples.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2610.41214#S4.F3"
+      },
+      {
+        "url": "https://arxiv.org/html/2610.41214/2610.41214v1/training_v2.png",
+        "caption": "(b) Training pipeline.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2610.41214#S4.F3.sf2"
+      }
+    ]
+  },
+  "paper-pcdiffuser": {
+    "sourceUrl": "https://arxiv.org/html/2603.10330",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2603.10330/2603.10330v3/PC-Diffuser_overview.png",
+        "caption": "Fig. 1: Overview of the proposed PC-Diffuser safety augmentation framework.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2603.10330#S1.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2603.10330/2603.10330v3/figures/capsule_distance_diagram.png",
+        "caption": "Fig. 2: Capsule distance diagram. Each vehicle is represented by its longitudinal axis (line segment). Then the capsule distance is the minimum distance between the two segments minus rn+rer_{n}+r_{e}, the sum of half widths of the two vehicles.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2603.10330#S4.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/2603.10330/2603.10330v3/figures/vanilla_plan.png",
+        "caption": "(a) Diffuser (vanilla)",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2603.10330#S5.F3"
+      },
+      {
+        "url": "https://arxiv.org/html/2603.10330/2603.10330v3/figures/vanilla_plan.png",
+        "caption": "(a) Diffuser (vanilla)",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2603.10330#S5.F3.sf1"
+      }
+    ]
+  },
+  "paper-acqp": {
+    "sourceUrl": "https://arxiv.org/html/2609.23280",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2609.23280/2609.23280v1/figure/cdc/d_cbf_acp.png",
+        "caption": "Fig. 1: CQR score computation under MPC. Considering the prediction horizon H=3H=3 at time step tk−1t_{k-1}. Let Ftk−1−τ=F⁡(x¯k−1|k−1−τ,uk−1|k−1−τ)F_{t_{k-1-\\tau}}=F(\\bar{x}_{k-1|k-1-\\tau},u_{k-1|k-1-\\tau}), F^tk−1l=F^αl​(x^k−1|k−1,uk−1|k−1,dαl)\\hat{F}^{l}_{t_{k-1}}=\\hat{F}_{\\alpha_{l}}(\\hat{x}_{k-1|k-1},u_{k-1|k-1};d_{\\alpha_{l}}), and F^tk−1u=F^αu​(x^k−1|k−1,uk−1|k−1,dαu)\\hat{F}^{u}_{t_{k-1}}=\\hat{F}_{\\alpha_{u}}(\\hat{x}_{k-1|k-1},u_{k-1|k-1};d_{\\alpha_{u}}). The time-lagged CQR score is defined as Sk−1+τ|k−1=max⁡(F^tk−1l−Ftk−1−τ,Ftk−1−τ+F^tk−1u)S_{k-1+\\tau|k-1}=\\mathrm{max}(\\hat{F}^{l}_{t_{k-1}}-F_{t_{k-1-\\tau}},F_{t_{k-1-\\tau}}+\\hat{F}^{u}_{t_{k-1}}) for τ=0,1,…,H−1\\tau=0,1,\\dots,H-1. The resulting error terms Sk−1+τ|k−1S_{k-1+\\tau|k-1} are then added into the conformal score set 𝒮\\mathcal{S}.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2609.23280#S3.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2609.23280/2609.23280v1/figure/cdc/d_cbf_acp_residual.png",
+        "caption": "Fig. 2: Residual score computation with DT-CBF under MPC. For the current prediction horizon (H=3H=3) starting at time step tk−1t_{k-1}, the time-lagged CBF residual is defined as Sk−1+τ|k−1rs=|F⁡(x^k−1|k−1,uk−1|k−1)−F⁡(x¯k−1|k−1−τ,uk−1|k−1−τ)|S^{\\mathrm{rs}}_{k-1+\\tau|k-1}=|F(\\hat{x}_{k-1|k-1},u_{k-1|k-1})-F(\\bar{x}_{k-1|k-1-\\tau},u_{k-1|k-1-\\tau})| for τ=1,…,H−1\\tau=1,\\dots,H-1. For τ=0\\tau=0, the residual reduces to Sk−1|k−1r​s=|Ftk−1−Ftk|S^{rs}_{k-1|k-1}=|F_{t_{k-1}}-F_{t_{k}}|. The resulting error terms Sk+τ|kr​s{S^{rs}_{k+\\tau|k}} are then aggregated into the conformal score set 𝒮\\mathcal{S}.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2609.23280#S4.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/2609.23280/2609.23280v1/figure/cdc/uav/uav3d_mcaopt.png",
+        "caption": "(a) The trajectory of quadrotor under our method",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2609.23280#S4.F7"
+      },
+      {
+        "url": "https://arxiv.org/html/2609.23280/2609.23280v1/figure/cdc/uav/uav3d_mcaopt.png",
+        "caption": "(a) The trajectory of quadrotor under our method",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2609.23280#S4.F7.sf1"
+      }
+    ]
+  },
+  "paper-stlrepair": {
+    "sourceUrl": "https://arxiv.org/html/2603.06947",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2603.06947/2603.06947v1/figs/exp1/exp1_1.png",
+        "caption": "Fig. 1: Ego-vehicle trajectory outcomes under competing STL rules. (a)-(c) illustrate feasible but dominated solutions. (d) shows the selected nondominated (Pareto-optimal) solution, which achieves a principled compromise among the risk objectives under the same observed scene.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2603.06947#S3.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2603.06947/2603.06947v1/figs/exp2/exp2_min_best.png",
+        "caption": "Fig. 2: Stage-1 versus Stage-2 behavior in the same driving context. (e) shows the Stage-1 minimal-relaxation solution that restores feasibility with the smallest combined STL violation. (f) shows a Stage-2 Pareto-optimal refinement that reallocates the admissible violation budget to improve risk objectives",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2603.06947#S4.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/2603.06947/2603.06947v1/figs/exp2/control1.png",
+        "caption": "Fig. 3: Control sequences corresponding to Fig. 2.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2603.06947#S4.F3"
+      },
+      {
+        "url": "https://arxiv.org/html/2603.06947/2603.06947v1/figs/exp2/deltas1.png",
+        "caption": "Fig. 4: Relaxation allocations across negotiable STL specifications, where d1, d2, d3 corresponds to the relaxation level of φno emergency lane\\varphi_{\\text{no emergency lane}}, φcyclist safe\\varphi_{\\text{cyclist safe}} and φrear vehicle safe\\varphi_{\\text{rear vehicle safe}}. dm​i​nd_{min} indicates the minimal total relaxation to restore feasibility",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2603.06947#S4.F4"
+      }
+    ]
+  },
+  "paper-scenariompc": {
+    "sourceUrl": "https://arxiv.org/html/2609.23263",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2609.23263/2609.23263v1/figs/exp1_film.png",
+        "caption": "Fig. 1: Exp. 1 snapshots under fallback braking, minimum relaxation, and Pareto-based lane relaxation.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2609.23263#S4.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2609.23263/2609.23263v1/figs/exp1_ro_comparison.png",
+        "caption": "Fig. 2: Comparison of STL robustness using (1) fallback controller, (2) minimum relaxation, and (3) Pareto optimization",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2609.23263#S4.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/2609.23263/2609.23263v1/figs/exp1_brake_pareto.png",
+        "caption": "Fig. 3: 2D plots of discrete approximation of Pareto front in Exp1. The multiplicity number indicates times of point repetition.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2609.23263#S4.F3"
+      },
+      {
+        "url": "https://arxiv.org/html/2609.23263/2609.23263v1/figs/exp2_lane_relax_pareto_3d.png",
+        "caption": "Fig. 4: 3D plots of discrete approximation of Pareto front in Exp2.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2609.23263#S4.F4"
+      }
+    ]
+  },
+  "paper-gmipc": {
+    "sourceUrl": "https://arxiv.org/html/2603.04329",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2603.04329/2603.04329v1/figures/learning_module_part_A.png",
+        "caption": "(a)",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2603.04329#S3.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2603.04329/2603.04329v1/figures/learning_module_part_A.png",
+        "caption": "(a)",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2603.04329#S3.F1.sf1"
+      },
+      {
+        "url": "https://arxiv.org/html/2603.04329/2603.04329v1/figures/learning_module_part_B.png",
+        "caption": "(b)",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2603.04329#S3.F1.sf2"
+      },
+      {
+        "url": "https://arxiv.org/html/2603.04329/2603.04329v1/figures/learning_module_part_C.png",
+        "caption": "(c)",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2603.04329#S3.F1.sf3"
+      }
+    ]
+  },
+  "paper-causalcbf": {
+    "sourceUrl": "https://arxiv.org/html/2606.25134",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2606.25134/2606.25134v1/figures/roundabout_CMS_2.png",
+        "caption": "Fig. 1: Cross Map Smoothness (CMS)-based causality inference for target vehicle Agent 5 in a 7-vehicle roundabout scenario. Left: A snapshot of the interaction scenario. Right: The CMS scores for each pairwise interaction involving the target vehicle.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2606.25134#S1.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2606.25134/2606.25134v1/figures/constraint_plane_edited.png",
+        "caption": "(a) Learned constraint hyperplane with inferred causal data pair",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2606.25134#S4.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/2606.25134/2606.25134v1/figures/constraint_plane_edited.png",
+        "caption": "(a) Learned constraint hyperplane with inferred causal data pair",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2606.25134#S4.F2.sf1"
+      },
+      {
+        "url": "https://arxiv.org/html/2606.25134/2606.25134v1/CMS_learn_2.png",
+        "caption": "(b) Learned Causality-based Parametric-CBF",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2606.25134#S4.F2.sf2"
+      }
+    ]
+  },
+  "paper-safe_mbrl": {
+    "sourceUrl": "https://arxiv.org/html/2607.16501",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2607.16501/2607.16501v1/figure/framework.png",
+        "caption": "Fig. 1: The episodic framework for safe model-based reinforcement learning using control-affine dynamics approximation. For each episode, model predictive path integral (MPPI) as a model-based planner [21, 22] uses sampled dynamics via Thompson sampling to generate the reference control input. Then, uncertainty-aware safety constraint based on adaptive conformal prediction is leveraged to guarantee safety.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2607.16501#S1.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2607.16501/2607.16501v1/figure/uav_track/lc3.png",
+        "caption": "Fig. 4: 3D Quadrotor tracking. The control task is to track the blue figure-eight trajectory while learning the unknown dynamics. All the trajectories of the result are from the final learning episode. (a) LC3\\mathrm{LC}^{3}[23] applies RFF to learn the unknown dynamics. (b) Our method under the ARFF without safety constraints. (c) Our method (SafeCARL). SafeCARL not only enforces safety but also achieves better track performance than LC3\\mathrm{LC}^{3}.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2607.16501#S5.F4"
+      }
+    ]
+  },
+  "paper-source_seek": {
+    "sourceUrl": "https://arxiv.org/html/2503.11048",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2503.11048/2503.11048v1/flow_chart.png",
+        "caption": "Fig. 1: Overview: three robots navigate in a field to identify all potential sources. The upper layer shows the distribution of the gas concentration level. The lower layer depicts the unexplored 2D environment with a projected heat map of the distribution. The black dashed lines represent Voronoi partition boundaries.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2503.11048#S1.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2503.11048/2503.11048v1/WRMSE_new.png",
+        "caption": "Fig. 2: Comparison of the Weighted Root Mean Squared Error (WRMSE) trends throughout the different methods across 3 sources (left), 5 sources (middle), and 7 sources (right) scenarios. A faster decrease in the WRMSE value suggests a more rapid convergence of the estimated distribution μ⁡(⋅)\\mu(\\cdot) towards the ground truth distribution ϕ⁡(⋅)\\phi(\\cdot).",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2503.11048#S4.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/2503.11048/2503.11048v1/fig3_experiment_chart_visual.png",
+        "caption": "Fig. 3: Illustration of three robots searching for five static chemical leakage sources in an unknown area. Each row depicts the trajectory of the robots using DIAS and GreedyBO strategies at 3030, 4545, and 6060 iterations. DIAS successfully identifies all sources within 5151 iterations, whereas GreedyBO requires 106106 iterations.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2503.11048#S4.F3"
+      }
+    ]
+  },
+  "paper-deadlock": {
+    "sourceUrl": "https://arxiv.org/html/2503.09621",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2503.09621/2503.09621v1/Figure/figure1_a_Large.jpeg",
+        "caption": "(a)",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2503.09621#S4.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2503.09621/2503.09621v1/Figure/figure1_a_Large.jpeg",
+        "caption": "(a)",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2503.09621#S4.F1.sf1"
+      },
+      {
+        "url": "https://arxiv.org/html/2503.09621/2503.09621v1/Figure/Figure1_b_Large.jpeg",
+        "caption": "(b)",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2503.09621#S4.F1.sf2"
+      },
+      {
+        "url": "https://arxiv.org/html/2503.09621/2503.09621v1/Figure/fig_CLF_CBF.png",
+        "caption": "(a)",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2503.09621#S4.F2"
+      }
+    ]
+  },
+  "paper-early_heteromerge": {
+    "sourceUrl": "https://arxiv.org/html/2202.09936",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2202.09936/2202.09936v1/prediction_scenario.png",
+        "caption": "Figure 1: Prediction Scenario. The blue car on the main road is the prediction object whose driving style needs to be estimated. The yellow car and the red car are the surrounding vehicles on the ramp. All three vehicles are using Parametric-CBF-based controllers and are interacting with each other.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2202.09936#S1.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2202.09936/2202.09936v1/prediction_demo.png",
+        "caption": "Figure 2: Learnt driving style α\\alpha of the prediction object. The orange dashed lines are the ground truth of the parameter vector α\\alpha, and the blue lines are the learned parameter vector α\\alpha over time.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2202.09936#S5.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/2202.09936/2202.09936v1/strategy-style-plot.png",
+        "caption": "Figure 3: Performance of traditional CBF with particular forms of κ⁡(h⁡(x))\\kappa(h(x)) [2, 13]: with different parameters (upper plot) and different orders(lower plot). The figures plot the inter-vehicle distance over time. The black dashed line indicates the predefined safety margin Rs​a​f​eR_{safe}.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2202.09936#S5.F3"
+      },
+      {
+        "url": "https://arxiv.org/html/2202.09936/2202.09936v1/parametric_kfunc.png",
+        "caption": "Figure 4: Comparison of different constructions of Parametric-CBF. The total weight of the polynomial is 1, and the weights for each terms are adjusted to observe the difference.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2202.09936#S5.F4"
+      }
+    ]
+  },
+  "paper-early_responsibility": {
+    "sourceUrl": "https://arxiv.org/html/2305.13467",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2305.13467/2305.13467v1/merging_example_responsibility.png",
+        "caption": "Figure 1: Dynamic responsibility allocation for pairwise agents in a ramp merging scenario, considering the risk from the potential collision under agent motion uncertainty in multi-agent interaction. The higher risk to which the agent is exposed, the less responsibility share is allocated to it, meaning the agent motion is more tightly constrained and forced to proceed with caution, compared to the agent facing lower risk. Detailed interpretations can be found in Sec. IV.B.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2305.13467#S1.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2305.13467/2305.13467v1/mas-risk-measure.png",
+        "caption": "Figure 2: Propagated risk evaluation for individuals in a multi-agent system. Each arrow represents the risk posed by the pairwise relative movement under uncertainty of the evaluated agent and its neighboring agent.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2305.13467#S3.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/2305.13467/2305.13467v1/static-riskmap6.png",
+        "caption": "Figure 3: Control Barrier Function-inspired Risk Map (CBF-RM) showing how risk is aggregated when considering different numbers of agents in the system with various states and specifications. Agents are marked with different colors of circle and the lines pointing from circles represent agent velocity. The longer the line is, the larger velocity the agent is moving with.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2305.13467#S3.F3"
+      },
+      {
+        "url": "https://arxiv.org/html/2305.13467/2305.13467v1/20and30trials.png",
+        "caption": "Figure 4: Euclidean distance between three pariwise vehicles in 50 trials over time with randomized initial configurations in the ramp merging scenario.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2305.13467#S4.F4"
+      }
+    ]
+  },
+  "paper-early_rlcbf": {
+    "sourceUrl": "https://arxiv.org/html/2212.00618",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2212.00618/2212.00618v1/Merge.png",
+        "caption": "Figure 1: Ramp merging scenario (Dong et al., 2017). The ego vehicle (green) is the host vehicle; the merging vehicle (red) is the ego vehicle, running on the ramp. The figure below shows a two-dimensional version of ramp-merging that we will be using. The merge is along a curve rather than a straight line.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2212.00618#S2.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2212.00618/2212.00618v1/flowchart.PNG",
+        "caption": "Figure 2: Reinforcement Learning Pipeline: We initialize rollouts from random initial states and run an optimization on the set of collected trajectories to train a policy for each epoch.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2212.00618#S3.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/2212.00618/2212.00618v1/Dist_40.PNG",
+        "caption": "Figure 3: Results for Online SAPO-RM: The host velocity is 40 kph, as seen in the center image. The image on the left depicts the distance between the ego and host vehicle.The image on the right is the output of the policy for the evaluated case. From the plots of the ego control (Right) we observe that when distance is close to Rs​a​f​eR_{safe}, the throttle position goes to full-braking, forcing the ego vehicle to maintain the safety condition. Whenever the distance again increases, the ego control goes towards full throttle to optimize performance.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2212.00618#S4.F3"
+      },
+      {
+        "url": "https://arxiv.org/html/2212.00618/2212.00618v1/ngsim_1.PNG",
+        "caption": "Figure 4: The black trajectory is generated by a policy, the blue one is the real host vehicle trajectory and the green one is the real ego vehicle trajectory.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2212.00618#S4.F4"
+      }
+    ]
+  },
+  "paper-early_probe": {
+    "sourceUrl": "https://arxiv.org/html/2304.11817",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2304.11817/2304.11817v1/car-orange.png",
+        "caption": "Figure 1: Both vehicles currently travel to the right in the outer lane (lower). Autonomous vehicle (yellow) intends to influence human vehicle (orange) with intention to drive fast to inner lane (upper).",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2304.11817#S1.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2304.11817/2304.11817v1/influence_velocity_0.jpg",
+        "caption": "(a) Phase 1",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2304.11817#S4.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/2304.11817/2304.11817v1/influence_velocity_0.jpg",
+        "caption": "(a) Phase 1",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2304.11817#S4.F2.sf1"
+      },
+      {
+        "url": "https://arxiv.org/html/2304.11817/2304.11817v1/influence_velocity_198.jpg",
+        "caption": "(b) Phase 2",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2304.11817#S4.F2.sf2"
+      }
+    ]
+  },
+  "paper-early_social_responsibility": {
+    "sourceUrl": "https://arxiv.org/html/2206.09030",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2206.09030/2206.09030v1/personality.png",
+        "caption": "Figure 1: A multi-agent semi-cooperative task where all agents share different social preferences or personalities. How can they achieve efficient and safe interaction?",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2206.09030#S1.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2206.09030/2206.09030v1/SVO.png",
+        "caption": "Figure 2: Concept of Social Value Orientation in angular representation [19]. The angular value ranges from zero to π2\\frac{\\pi}{2}, representing the changes in weight of how an agent value its own reward against the rewards of others.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2206.09030#S2.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/2206.09030/2206.09030v1/framework.png",
+        "caption": "Figure 3: Proposed framework. We propose the concept of Responsibility-associated Social Value Orientation (R-SVO) to measure the relative difference in agent personalities. Local Pairwise Responsibility Weight uses the information from (R-SVO) and is applied as a weight in the CBF-based decentralized safe controller to solve the responsibility allocation problem in multi-agent collision avoidance.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2206.09030#S4.F3"
+      },
+      {
+        "url": "https://arxiv.org/html/2206.09030/2206.09030v1/exp1plot-marked.png",
+        "caption": "Figure 4: Final positions of two agents in a position Swapping Game. The dashed line represents the trajectory of agent 11, which starts from the lower left corner, and the solid line represents the trajectory of agent 22, which starts from the upper right corner. The colorful circles stands for predefined safety margin for agents, with Rs​a​f​e=1R_{safe}=1 for the first row and Rs​a​f​e=2R_{safe}=2 for the second row. The three columns corresponds to three different Local Pairwise Responsibility Weight settings.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2206.09030#S5.F4"
+      }
+    ]
+  },
+  "paper-early_dynamic_shield": {
+    "sourceUrl": "https://arxiv.org/html/2304.06281",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2304.06281/2304.06281v1/figures/temp_conservative.jpeg",
+        "caption": "Figure 1. The differently colored circles denote multiple agents, and the black arrows are desired actions. Traditional decentralized shielding (upper) takes extra steps in waiting for coordination near the border of shields, while proposed dynamic shielding (lower) eliminates this overhead.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2304.06281#S1.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2304.06281/2304.06281v1/figures/fig_Shield2.png",
+        "caption": "Figure 2. Enforce safety specification via shielding.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2304.06281#S3.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/2304.06281/2304.06281v1/figures/conservative.png",
+        "caption": "Figure 3. The green and blue squares denote shields, and the dashed arrows are desired actions of agents. There is no communication between shields 1 and 2. Therefore, Shield 1 conservatively judges that agent 2 cannot successfully enter shield 2, thus rejects Agent 1’s action.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2304.06281#S3.F3"
+      },
+      {
+        "url": "https://arxiv.org/html/2304.06281/2304.06281v1/AAMAS-2023%20Formatting%20Instructions/figures/dynamic_shielding_framework.png",
+        "caption": "(a) Learn control policies with the protection of Dynamic Shielding.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2304.06281#S3.F4"
+      }
+    ]
+  },
+  "paper-early_probmerge": {
+    "sourceUrl": "https://arxiv.org/html/2104.14159",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2104.14159/2104.14159v1/Merge.png",
+        "caption": "Figure 1: Ramp merging scenario (Dong et al. [15]). The ego vehicle (green) is an autonomous vehicle, running on the main road; the merging vehicle (red) is a human driven car, running on the ramp. The ego vehicle and the merging vehicle are interchangeable.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2104.14159#S1.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2104.14159/2104.14159v1/feasible_set.png",
+        "caption": "Figure 2: Illustration of CBF solution feasibility. The red dashed lines stand for the value of K1K_{1} and K2K_{2} in two cases. Blue intervals represent the reducing solution set while α\\alpha keeps decreasing.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2104.14159#S3.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/2104.14159/2104.14159v1/validity_test.jpg",
+        "caption": "Figure 3: Validity test of the proposed method.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2104.14159#S4.F3"
+      },
+      {
+        "url": "https://arxiv.org/html/2104.14159/2104.14159v1/fixed_alpha.png",
+        "caption": "Figure 4: Comparison of the proposed method with traditional CBF with fixed α\\alpha. The green zone indicates the time interval when α\\alpha is updated in the proposed method to guarantee solution feasibility and therefore safety. The traditional CBF solution with fixed α\\alpha becomes infeasible starting from this interval and eventually leads to collision with distance smaller than Rs​a​f​e=8R_{safe}=8.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2104.14159#S4.F4"
+      }
+    ]
+  },
+  "paper-early_online_connect": {
+    "sourceUrl": "https://arxiv.org/html/2410.05798",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2410.05798/2410.05798v1/img/real_world.jpg",
+        "caption": "(a) Real-World Environment Set-up",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2410.05798#S1.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2410.05798/2410.05798v1/img/real_world.jpg",
+        "caption": "(a) Real-World Environment Set-up",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2410.05798#S1.F1.sf1"
+      },
+      {
+        "url": "https://arxiv.org/html/2410.05798/2410.05798v1/img/image_22.png",
+        "caption": "(b)",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2410.05798#S1.F1.sf2"
+      },
+      {
+        "url": "https://arxiv.org/html/2410.05798/2410.05798v1/img/image.png",
+        "caption": "(c)",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2410.05798#S1.F1.sf3"
+      }
+    ]
+  },
+  "paper-early_courteous": {
+    "sourceUrl": "https://arxiv.org/html/2408.12822",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2408.12822/2408.12822v2/Figure/discussion2.png",
+        "caption": "Fig. 1: On-ramp merging scenario where the human-driven vehicle (blue) is trying to merge onto the main lane occupied by the ego vehicle (red). To accommodate the human-driven vehicle (HV) in a courteous manner, the ego vehicle could consider lane-change behavior that makes space for the HV without sacrificing much on safety and efficiency.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2408.12822#S1.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2408.12822/2408.12822v2/Figure/risk_map_vx_15_vy_0.png",
+        "caption": "(a) Velocities of 𝒱e\\mathcal{V}_{e} and 𝒱b\\mathcal{V}_{b} are (15,0)(15,0)and (15,0)(15,0), respectively.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2408.12822#S3.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/2408.12822/2408.12822v2/Figure/risk_map_vx_15_vy_0.png",
+        "caption": "(a) Velocities of 𝒱e\\mathcal{V}_{e} and 𝒱b\\mathcal{V}_{b} are (15,0)(15,0)and (15,0)(15,0), respectively.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2408.12822#S3.F2.sf1"
+      },
+      {
+        "url": "https://arxiv.org/html/2408.12822/2408.12822v2/Figure/risk_map_vx_10_vy_0.png",
+        "caption": "(b) Velocities of 𝒱e\\mathcal{V}_{e} and 𝒱b\\mathcal{V}_{b} are (15,0)(15,0)and (10,0)(10,0), respectively.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2408.12822#S3.F2.sf2"
+      }
+    ]
+  },
+  "paper-early_los": {
+    "sourceUrl": "https://arxiv.org/html/2406.12802",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2406.12802/2406.12802v1/img/init.png",
+        "caption": "(a) Our Method t = 0",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2406.12802#S4.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2406.12802/2406.12802v1/img/init.png",
+        "caption": "(a) Our Method t = 0",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2406.12802#S4.F1.sf1"
+      },
+      {
+        "url": "https://arxiv.org/html/2406.12802/2406.12802v1/img/our_1000.png",
+        "caption": "(b) Our Method t = 1000",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2406.12802#S4.F1.sf2"
+      },
+      {
+        "url": "https://arxiv.org/html/2406.12802/2406.12802v1/img/our_1500.png",
+        "caption": "(c) Our Method t = 2000 (Converged)",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2406.12802#S4.F1.sf3"
+      }
+    ]
+  },
+  "paper-luo_acp": {
+    "sourceUrl": "https://arxiv.org/html/2503.17678",
+    "figures": []
+  },
+  "paper-early_coord": {
+    "sourceUrl": "https://arxiv.org/html/2303.04271",
+    "figures": []
+  },
+  "paper-luo_geometry": {
+    "sourceUrl": "https://arxiv.org/html/2605.30696",
+    "figures": []
+  },
+  "paper-early_riskhuman": {
+    "sourceUrl": "https://arxiv.org/html/2405.06578",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2405.06578/2405.06578v1/images/rectangular_cost.jpg",
+        "caption": "Fig. 1: A visualization of the normalized risk computed using the higher-order rectangular Gaussian function for a single vehicle at one time step. Lower risk areas are visualized in blue, and higher risk areas in yellow.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2405.06578#S3.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2405.06578/2405.06578v1/images/planning_grid.jpg",
+        "caption": "Fig. 2: The planning grid with nodes and edges for the ego vehicle (pictured in blue) that is used to find a safe path through the surrounding agents.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2405.06578#S3.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/2405.06578/2405.06578v1/images/risk_by_lane_by_vel.jpg",
+        "caption": "Fig. 3: A visualization of the risk in each lane relative to the velocity of the vehicle. This is a visualization of data seen in Table I.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2405.06578#S3.F3"
+      },
+      {
+        "url": "https://arxiv.org/html/2405.06578/2405.06578v1/images/traffic_weave/traffic_weave_v3_1.png",
+        "caption": "Fig. 4: A demonstration of the model’s ability to weave through traffic. The ego vehicle starts behind all vehicles on the road, but with a higher velocity and risk threshold ℋP\\mathcal{H}_{P} than all surrounding vehicles. The risk-aware planner navigates a safe human-like route to weave through the traffic. Video",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2405.06578#S4.F4"
+      }
+    ]
+  },
+  "paper-luo_reconnect": {
+    "sourceUrl": "https://arxiv.org/html/2606.01526",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2606.01526/2606.01526v1/adaptivePTCBF_t0.png",
+        "caption": "(a) Adaptive PT-CBF, t=0​st=0\\textrm{s}",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2606.01526#S3.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2606.01526/2606.01526v1/adaptivePTCBF_t0.png",
+        "caption": "(a) Adaptive PT-CBF, t=0​st=0\\textrm{s}",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2606.01526#S3.F1.sf1"
+      },
+      {
+        "url": "https://arxiv.org/html/2606.01526/2606.01526v1/adaptivePTCBF_t68.png",
+        "caption": "(b) Adaptive PT-CBF, t=6.81​st=6.81\\textrm{s}",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2606.01526#S3.F1.sf2"
+      },
+      {
+        "url": "https://arxiv.org/html/2606.01526/2606.01526v1/adaptivePTCBF_t15.png",
+        "caption": "(c) Adaptive PT-CBF, t=15​st=15\\textrm{s}",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2606.01526#S3.F1.sf3"
+      }
+    ]
+  },
+  "paper-luo_probcert": {
+    "sourceUrl": "https://arxiv.org/html/1912.09957",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/1912.09957/1912.09957v3/figs/sim1_init_PrSBC_234.png",
+        "caption": "(a) Time Step =234=234 (PrSBC)",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1912.09957#S5.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/1912.09957/1912.09957v3/figs/sim1_init_PrSBC_234.png",
+        "caption": "(a) Time Step =234=234 (PrSBC)",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1912.09957#S5.F1.sf1"
+      },
+      {
+        "url": "https://arxiv.org/html/1912.09957/1912.09957v3/figs/sim1_init_PrSBC_675.png",
+        "caption": "(b) Time Step =675=675 (PrSBC)",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1912.09957#S5.F1.sf2"
+      },
+      {
+        "url": "https://arxiv.org/html/1912.09957/1912.09957v3/figs/sim1_init_PrSBC_2037.png",
+        "caption": "(c) Time Step =2037=2037 (PrSBC)",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1912.09957#S5.F1.sf3"
+      }
+    ]
+  },
+  "paper-luo_informative": {
+    "sourceUrl": "https://arxiv.org/html/2409.16830",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2409.16830/2409.16830v1/offlineRL_IPP_flow.png",
+        "caption": "Fig. 1: Overview of the flow for the proposed framework: training an RL policy using a dataset generated by arbitrary algorithms, followed by deployment in the test environment.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2409.16830#S1.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2409.16830/2409.16830v1/offlineRL_IPP_approach.png",
+        "caption": "Fig. 2: The architecture of OffRIPP: A graph augmented by environment modeling (the output of GP) and the remaining budget are used as input. The approximated behavior policy and Q-function are used to determine an action.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2409.16830#S2.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/2409.16830/2409.16830v1/light-intensity_env.png",
+        "caption": "(a) Light-intensity Environment",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2409.16830#S4.F3"
+      },
+      {
+        "url": "https://arxiv.org/html/2409.16830/2409.16830v1/light-intensity_env.png",
+        "caption": "(a) Light-intensity Environment",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2409.16830#S4.F3.sf1"
+      }
+    ]
+  },
+  "paper-luo_controlacp": {
+    "sourceUrl": "https://arxiv.org/html/2407.03569",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2407.03569/2407.03569v2/figure/ACP_error_fig.png",
+        "caption": "Fig. 1: Computation steps for time-lagged ACP. In the current time horizon (H=3H=3) starting at time step kk, the time-lagged error of CBFs can be computed by EBkτ=|B^k−Bk−ττ|E^{\\tau}_{B_{k}}=|\\hat{B}_{k}-B^{\\tau}_{k-\\tau}|. Then, EBkτE^{\\tau}_{B_{k}}, τ=1,…,H\\tau=1,\\dots,H, are stored in the nonconformity set 𝔈\\mathfrak{E}.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2407.03569#S3.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2407.03569/2407.03569v2/figure/multi_robot/unicycle-obs-cbf.jpg",
+        "caption": "(a) CBFs",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2407.03569#S4.F5"
+      },
+      {
+        "url": "https://arxiv.org/html/2407.03569/2407.03569v2/figure/multi_robot/unicycle-obs-cbf.jpg",
+        "caption": "(a) CBFs",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2407.03569#S4.F5.sf1"
+      },
+      {
+        "url": "https://arxiv.org/html/2407.03569/2407.03569v2/figure/multi_robot/unicycle-obs-CPSBC.jpg",
+        "caption": "(b) Our method: ACP-SBC",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2407.03569#S4.F5.sf2"
+      }
+    ]
+  },
+  "paper-world_psf": {
+    "sourceUrl": "https://arxiv.org/html/2612.06735",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2612.06735/2612.06735v1/wmpsf_graphic_03.png",
+        "caption": "Figure 1: World Model Predictive Safety Filtering (WMPSF). Given the current observation oo, the nominal policy proposes an action. The safety monitor uses a world model to imagine the proposed action followed by alternative fallback behaviors and evaluates safety along each predicted trajectory. If at least one trajectory is predicted to remain safe, the nominal action is executed. Otherwise, the intervention scheme selects a fallback when it is predicted to improve safety. The executed action is applied to the environment, and the process repeats with the next observation.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2612.06735#Sx1.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2612.06735/2612.06735v1/wmpsf_graphic_02.png",
+        "caption": "Figure 3: Inspecting WMPSF-H imaginations with threshold τ=0\\tau=0. Top left: true-simulator rollouts of the six nominal contingency plans constructed using βH\\beta_{H}. Right: decoded world-model imaginations from the same six nominal contingency plans. Bottom left: predicted signed time-to-collision scores. All six scores fall below threshold, and the decoded rollouts depict collision. Collision is evaluated using the vehicle footprint, so the center trajectory need not intersect an obstacle for contact to occur. Decoded frames are for post-hoc inspection only; filtering is performed in latent space.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2612.06735#Sx5.F3"
+      },
+      {
+        "url": "https://arxiv.org/html/2612.06735/2612.06735v1/wmpsf_graphic_04.png",
+        "caption": "Figure 4: One decision on the same layout under WMPSF-H (top) and WMPSF-L (bottom). Imagination: four rendered frames, at tt, t+16t{+}16, t+32t{+}32, and t+47t{+}47, of the best nominal contingency plan, nominal→\\rightarrowRight for WMPSF-H and nominal→\\rightarrowLearned for WMPSF-L, with its score JJ and the resulting decision. Execution: a composite of the chunk the filter then executed.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2612.06735#Sx6.F4"
+      }
+    ]
+  },
+  "paper-luo_safelearn": {
+    "sourceUrl": "https://arxiv.org/html/2207.14419",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2207.14419/2207.14419v1/img/sim2_wind.png",
+        "caption": "(a)",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2207.14419#S4.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2207.14419/2207.14419v1/img/sim2_wind.png",
+        "caption": "(a)",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2207.14419#S4.F1.sf1"
+      },
+      {
+        "url": "https://arxiv.org/html/2207.14419/2207.14419v1/img/sim2_ours.png",
+        "caption": "(b)",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2207.14419#S4.F1.sf2"
+      },
+      {
+        "url": "https://arxiv.org/html/2207.14419/2207.14419v1/img/sim2_exploitation.png",
+        "caption": "(c)",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2207.14419#S4.F1.sf3"
+      }
+    ]
+  },
+  "paper-latent_conservative": {
+    "sourceUrl": "https://arxiv.org/html/2611.23685",
+    "figures": []
+  },
+  "paper-latent_partial": {
+    "sourceUrl": "https://arxiv.org/html/2510.06492",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2510.06492/2510.06492v3/front-figure_v6.png",
+        "caption": "Figure 1: How well do latent world models (WMs) understand safety constraints? We find that WMs can suffer from estimation gaps (left) where the latent state fails to encode safety-relevant states that are hard to observe (e.g., temperature from RGB images) and prediction gaps (right) where failures are identifiable from the latent state once they happen (e.g., a spill) but cannot be reliably predicted with current observations because of unobservables (e.g., if the bottle is filled).",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2510.06492#S1.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2510.06492/2510.06492v3/hw_qual_v3.png",
+        "caption": "Figure 2: Real vs. Imagined Observations & Safety Labels. Open-loop predictions of a held-out subtrajectory reveal that WMRGB\\textbf{WM}_{\\textbf{RGB}} misjudges whether lifting the wax plate will cause failure. In contrast, observing temperature via IR images allows the WMMM\\textbf{WM}_{\\textbf{MM}} to correctly classify that this action leads to a safe outcome.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2510.06492#S5.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/2510.06492/2510.06492v3/multisafe_hist.png",
+        "caption": "Figure 3: (Left) Ground-truth pixel intensities when each safety filter intervenes. The WMMM\\textbf{WM}_{\\textbf{MM}} policy that takes in IR images concentrates just prior to the threshold used for failure labeling, whereas WMRGB\\textbf{WM}_{\\textbf{RGB}} and WMRGB-MM\\textbf{WM}_{\\textbf{RGB-MM}} use only RGB as input are spread more conservatively, indicating they are unable to discern when to filter. (Right) Distribution of predicted failure probabilities during conformal calibration. The WMRGB\\textbf{WM}_{\\textbf{RGB}} frequently fails to predict spills leading to conservative thresholds.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2510.06492#S5.F3"
+      },
+      {
+        "url": "https://arxiv.org/html/2510.06492/2510.06492v3/mm_envs.png",
+        "caption": "Figure 4: Experiment Testbeds. In simulation (left) and Wax Melting (right), we collect paired RGB and infrared (IR) observations. In both settings, the safety-relevant state variable is heat, which is directly observable from IR but only partially observable from RGB.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2510.06492#S8.F4"
+      }
+    ]
+  },
+  "paper-deform_filter": {
+    "sourceUrl": "https://arxiv.org/html/2605.01069",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2605.01069/2605.01069v1/framework.png",
+        "caption": "Fig. 1: Overall framework of the proposed boundary-safe neural operator control architecture comparing with the offline filtering baseline.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2605.01069#S3.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2605.01069/2605.01069v1/transport_setting.png",
+        "caption": "Fig. 2: The boundary control input UU (linear and angular velocities), and boundary state YY (object’s XY coordinate) for the transporting task.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2605.01069#S3.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/2605.01069/2605.01069v1/transport_plot.png",
+        "caption": "Fig. 3: Base and filtered target trajectories in the transporting task.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2605.01069#S4.F3"
+      },
+      {
+        "url": "https://arxiv.org/html/2605.01069/2605.01069v1/gather_plot.png",
+        "caption": "Fig. 4: Comparison between the base policy and the filtered safe policy on the gathering task. The original and filtered control inputs, the evolution of the target distance, and the object trajectories in the XY plane are presented. The base policy induces turbulence near the end of the task, which pushes the objects farther apart and increases the distance around t≈0.25t\\approx 0.25s. The filtered policy mitigates this disturbance, maintains convergence toward the desired distance, and improves overall safety performance.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2605.01069#S4.F4"
+      }
+    ]
+  },
+  "paper-latent_reach": {
+    "sourceUrl": "https://arxiv.org/html/2502.00935",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2502.00935/2502.00935v3/latent-vs-priv-brts.png",
+        "caption": "Fig. 1: Latent Safety vs. Privileged Safety. Dubins’ car collision-avoidance qualitative results. Dashed lines indicate the ground-truth set boundary. We visualize each method’s failure specification and corresponding unsafe set, shown at heading slices θ∈{0,π/2}\\theta\\in\\{0,\\pi/2\\}. While PrivilegedSafe uses the ground-truth ss and ℱgt\\mathcal{F}_{\\textrm{gt}}, LatentSafe uses the latent state from encoding the observation, z=ℰψ​(o)z=\\mathcal{E}_{\\psi}(o), and the inferred failure set ℱlatent\\mathcal{F}_{\\textrm{latent}}. Insets on the bottom row show the observations corresponding to select privileged states s1,s2,s3.s_{1},s_{2},s_{3}.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2502.00935#S4.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2502.00935/2502.00935v3/latent-brts-reduced-actions.png",
+        "caption": "Fig. 2: Ablation: Latent Safety with Incomplete WM. Unsafe set approximated by LatentSafe using the latent space of a biased world-model built from incomplete action coverage 𝒜~={0,amax}⊂𝒜\\tilde{\\mathcal{A}}=\\{0,a_{\\textrm{max}}\\}\\subset\\mathcal{A}.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2502.00935#S4.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/2502.00935/2502.00935v3/brt_retract_manip.png",
+        "caption": "Fig. 3: Visual Manipulation: Simulation. Top row: Robot’s observations corresponding to a known unsafe action sequence. Middle row: Our learned failure classifier correctly identifies only the final observations at t=28t=28 as being in the failure state since the red blocks have fallen all the way over. Bottom row: Our unsafe set (obtained via the latent-space HJ value function) correctly identifies that the robot is doomed to fail the moment that the two red blocks begin to tip over at time t=14t=14.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2502.00935#S4.F3"
+      },
+      {
+        "url": "https://arxiv.org/html/2502.00935/2502.00935v3/teleop_val.png",
+        "caption": "Fig. 4: Far Left: Without a safety filter, a teleoperator lifts the closed-end of the bag too quickly and spills the Skittles. Middle Left: By using LatentSafe, the same action of lifting the closed-end leads to the value function Vlatent V_{\\textrm{latent}}^{\\text{\\tiny{\\faIcon[*]{shield-alt}}}} dipping below the safe threshold (orange) and prompting the safety policy to override the teleoperator (green); the robot does not allow the human pull the bag up sharply. Middle Right: At the same time, LatentSafe slows down the human’s attempt to move the bag side-to-side while grasping the closed end, indicating that the safety filter has a nuanced understanding of which actions will and won’t violate safety. Right: Grasping the bag from the open end and lifting is deemed safe and is allowed by LatentSafe.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2502.00935#S5.F4"
+      }
+    ]
+  },
+  "paper-contactworld": {
+    "sourceUrl": "https://arxiv.org/html/2606.13877",
+    "figures": []
+  },
+  "paper-deform_contact_mpc": {
+    "sourceUrl": "https://arxiv.org/html/2212.09234",
+    "figures": []
+  },
+  "paper-latent_uncertainty": {
+    "sourceUrl": "https://arxiv.org/html/2505.00779",
+    "figures": []
+  },
+  "paper-dreamer": {
+    "sourceUrl": "https://arxiv.org/html/2301.04104",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2301.04104/x1.png",
+        "caption": "Figure 1: Benchmark summary. a, Using fixed hyperparameters across all domains, Dreamer outperforms tuned expert algorithms across a wide range of benchmarks and data budgets. Dreamer also substantially outperforms a high-quality implementation of the widely applicable PPO algorithm. b, Applied out of the box, Dreamer learns to obtain diamonds in the popular video game Minecraft from scratch given sparse rewards, a long-standing challenge in artificial intelligence for which previous approaches required human data or domain-specific heuristics.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2301.04104#S0.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2301.04104/extracted/5541169/figures/tasks/dmc.jpg",
+        "caption": "(a) Control Suite",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2301.04104#S0.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/2301.04104/extracted/5541169/figures/tasks/dmc.jpg",
+        "caption": "(a) Control Suite",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2301.04104#S0.F1.sf1"
+      },
+      {
+        "url": "https://arxiv.org/html/2301.04104/extracted/5541169/figures/tasks/atari.jpg",
+        "caption": "(b) Atari",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2301.04104#S0.F1.sf2"
+      }
+    ]
+  },
+  "paper-planet": {
+    "sourceUrl": "https://arxiv.org/html/1811.04551",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/1811.04551/1811.04551v5/cheetah-planet.png",
+        "caption": "Figure 9: Open-loop video predictions for test episodes. The columns 1–5 show reconstructed context frames and the remaining images are generated open-loop. Our RSSM achieves pixel-accurate predictions for 50 steps into the future in the cheetah environment. We randomly selected action sequences from test episodes collected with action noise alongside the training episodes.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1811.04551#A8.F9"
+      },
+      {
+        "url": "https://arxiv.org/html/1811.04551/1811.04551v5/figures/diagnostics/diagnostics.png",
+        "caption": "Figure 10: Open-loop state diagnostics. We freeze the dynamics model of a PlaNet agent and learn small neural networks to predict the true positions, velocities, and reward of the simulator. The open-loop predictions of these quantities show that most information about the underlying system is present in the learned latent space and can be accurately predicted forward further than the planning horizons used in this work.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1811.04551#A9.F10"
+      },
+      {
+        "url": "https://arxiv.org/html/1811.04551/1811.04551v5/mpc.png",
+        "caption": "Figure 11: Planning performance on the cheetah running task with the true simulator using different planner settings. Performance ranges from 132 (blue) to 837 (yellow). Evaluating more action sequences, optimizing for more iterations, and re-fitting to fewer of the best proposals tend to improve performance. A planning horizon length of 6 is not sufficient and results in poor performance. Much longer planning horizons hurt performance because of the increased search space. For this environment, best planning horizon length is near 8 steps.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1811.04551#A10.F11"
+      }
+    ]
+  },
+  "paper-safe_model_review": {
+    "sourceUrl": "https://arxiv.org/html/2108.06266",
+    "figures": []
+  },
+  "paper-pets": {
+    "sourceUrl": "https://arxiv.org/html/1805.12114",
+    "figures": []
+  },
+  "paper-conformal_risk": {
+    "sourceUrl": "https://arxiv.org/html/2208.02814",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2208.02814/2208.02814v4/multipolyp_grid_fig.png",
+        "caption": "Figure 1: FNR control in tumor segmentation. The top figure shows examples of our procedure with correct pixels in white, false positives in blue, and false negatives in red. The bottom plots report FNR and set size over 1000 independent random data splits. The dashed gray line marks α\\alpha.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2208.02814#S3.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2208.02814/2208.02814v4/coco_grid_fig.png",
+        "caption": "Figure 2: FNR control on MS COCO. The top figure shows examples of our procedure with correct classes in black, false positives in blue, and false negatives in red. The bottom plots report FNR and set size over 1000 independent random data splits. The dashed gray line marks α\\alpha.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2208.02814#S3.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/2208.02814/2208.02814v4/hierarchical_grid_fig.png",
+        "caption": "Figure 3: Control of graph distance on hierarchical ImageNet. The top figure shows examples of our procedure with correct classes in black, false positives in blue, and false negatives in red. The bottom plots report our minimum hierarchical distance loss and set size over 1000 independent random data splits. The dashed gray line marks α\\alpha.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2208.02814#S3.F3"
+      },
+      {
+        "url": "https://arxiv.org/html/2208.02814/2208.02814v4/gen_cp_qa.png",
+        "caption": "Figure 4: F1-score control on Natural Questions. The top figure shows examples of our procedure with fully correct answers in green, partially correct answers in blue, and false positives in gray. Note that due to the nature of the evaluation, answers that are technically correct may still be down-graded if they do not match the reference. We treat this as part of the randomness in the task. The bottom plots report the F1 risk and average set size over 1000 independent random data splits. The dashed gray line marks α\\alpha.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2208.02814#S3.F4"
+      }
+    ]
+  },
+  "paper-ensemble_uncertainty": {
+    "sourceUrl": "https://arxiv.org/html/1612.01474",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/1612.01474/1612.01474v3/mnist_low_high_JS_2.png",
+        "caption": "Figure 10: Results on MNIST showing test examples with high or low disagreement between the networks in the ensemble: Top two rows denote the test examples with least disagreement and the bottom two rows denote test examples with the most disagreement.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1612.01474#A2.F10"
+      },
+      {
+        "url": "https://arxiv.org/html/1612.01474/1612.01474v3/confidence_known.png",
+        "caption": "Figure 11: Results on MNIST showing test examples with high or low confidence: Top two rows denote the test examples with highest confidence and the bottom two rows denote test examples with the least confidence.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1612.01474#A2.F11"
+      },
+      {
+        "url": "https://arxiv.org/html/1612.01474/1612.01474v3/expt_js-mnistnotmnist-tag_mlp-depth2.png",
+        "caption": "(a) Least and most disagreement",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1612.01474#A2.F12"
+      },
+      {
+        "url": "https://arxiv.org/html/1612.01474/1612.01474v3/expt_js-mnistnotmnist-tag_mlp-depth2.png",
+        "caption": "(a) Least and most disagreement",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1612.01474#A2.F12.sf1"
+      }
+    ]
+  },
+  "paper-predictive_filter": {
+    "sourceUrl": "https://arxiv.org/html/1812.05506",
+    "figures": []
+  },
+  "paper-acp_original": {
+    "sourceUrl": "https://arxiv.org/html/2106.00170",
+    "figures": []
+  },
+  "paper-conformal_psf": {
+    "sourceUrl": "https://arxiv.org/html/2306.02551",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2306.02551/2306.02551v2/images/problem_fig_small_may.png",
+        "caption": "Fig. 1: The system applies an RL policy π\\pi that may lead to a collision with the other agents. Our proposed predictive safety filter π^\\hat{\\pi} uses predictions of the three nearby agents (point dots) along with uncertainty intervals (shaded circles) to obtain a series of future actions that avoids collisions.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2306.02551#S1.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2306.02551/2306.02551v2/images/diagram_with_fig_1_colored_backed_2.png",
+        "caption": "Fig. 2: Overview of our predictive safety filter that produces a control policy π^\\hat{\\pi} for the potentially unsafe RL policy π{\\pi} .",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2306.02551#S4.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/2306.02551/2306.02551v2/images/largetextconformal.png",
+        "caption": "Fig. 3: (Left) The average prediction error, with the conformal interval at a timestep. (Right) Boxplots of the prediction errors by timesteps ahead, with the conformal interval coverage displayed as a yellow vertical dashed line.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2306.02551#S4.F3"
+      },
+      {
+        "url": "https://arxiv.org/html/2306.02551/2306.02551v2/images/dist_shift_labelled.png",
+        "caption": "Fig. 4: For a set of test trajectories, we categorize each trajectory based on the minimum inter-agent distance dd between all agents. We consider four different categories of minimum inter-agent distances [0,1.5),[1.5,2.5),[2.5,3.5),[0,1.5),[1.5,2.5),[2.5,3.5), and [3.5,∞)[3.5,\\infty). We use this as a proxy for analyzing agent interactions. We plot the histograms of prediction errors for each category’s 11st, 44th, and 77th step-ahead predictions. We can see that the histograms between the first three categories look almost identical, indicating no significant distribution shift. For the last category, where we consider larger inter-agent distances, we observe slightly different histograms.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2306.02551#S5.F4"
+      }
+    ]
+  },
+  "paper-deform_placement": {
+    "sourceUrl": "https://arxiv.org/html/2611.08005",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2611.08005/2611.08005v1/figure2_thin_aware_particle_filling.png",
+        "caption": "Figure 2: Thin-aware particle filling. DCAP estimates local thickness and adapts particle spacing so thin compliant regions retain enough through-volume samples for contact and stress resolution.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2611.08005#S4.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/2611.08005/2611.08005v1/drop_rollouts_bag_toy_whitebg_combined.png",
+        "caption": "Figure 3: Representative settling rollouts. A backpack and a plush toy settle under gravity while preserving the intended support and scale.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2611.08005#S5.F3"
+      },
+      {
+        "url": "https://arxiv.org/html/2611.08005/2611.08005v1/figure5_3_meshstyle_preview.png",
+        "caption": "Figure 4: Qualitative comparison. DCAP produces stable contact, deformation, and infeasibility handling, while rigid baselines often float, interpenetrate, or miss soft-support deformation.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2611.08005#S5.F4"
+      }
+    ]
+  },
+  "paper-robust_psf": {
+    "sourceUrl": "https://arxiv.org/html/2311.08496",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2311.08496/2311.08496v2/DPC_predictive_safety_v4.png",
+        "caption": "Fig. 1: Schematics of the proposed event-triggered robust predictive safety filter combined with learning-based policy.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2311.08496#S1.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2311.08496/2311.08496v2/figures/two_tank_results1.png",
+        "caption": "(a) State trajectories with constraint bounds (black, solid lines).",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2311.08496#S5.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/2311.08496/2311.08496v2/figures/two_tank_results1.png",
+        "caption": "(a) State trajectories with constraint bounds (black, solid lines).",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2311.08496#S5.F2.sf1"
+      },
+      {
+        "url": "https://arxiv.org/html/2311.08496/2311.08496v2/figures/two_tank_events1.png",
+        "caption": "(b) Events triggered (1 is triggered, 0 is not triggered) for each simulation scenario. Note the ‘DPC’ scenario is not shown as no safety filter is implemented.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2311.08496#S5.F2.sf2"
+      }
+    ]
+  },
+  "paper-guardrails_full": {
+    "sourceUrl": "https://proceedings.mlr.press/v306/kim26cb.html",
+    "figures": []
+  },
+  "paper-connectivity_full": {
+    "sourceUrl": "https://roboticsproceedings.org/rss22/p043.html",
+    "figures": []
+  },
+  "paper-identification_review": {
+    "sourceUrl": "https://doi.org/10.1146/annurev-control-061523-102310",
+    "figures": []
+  },
+  "paper-bayes_design_review": {
+    "sourceUrl": "https://doi.org/10.1214/ss/1177009939",
+    "figures": []
+  },
+  "paper-wm_manip_review": {
+    "sourceUrl": "https://doi.org/10.1002/smb2.70053",
+    "figures": []
+  },
+  "paper-interaction_networks": {
+    "sourceUrl": "https://arxiv.org/html/1612.00222",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/1612.00222/1612.00222v1/figure1b.png",
+        "caption": "Figure 1: Schematic of an interaction network. a. For physical reasoning, the model takes objects and relations as input, reasons about their interactions, and applies the effects and physical dynamics to predict new states. b. For more complex systems, the model takes as input a graph that represents a system of objects, ojo_{j}, and relations, ⟨i,j,rk⟩k\\langle i,j,r_{k}\\rangle_{k}, instantiates the pairwise interaction terms, bkb_{k}, and computes their effects, eke_{k}, via a relational model, fR​(⋅)f_{R}(\\cdot). The eke_{k} are then aggregated and combined with the ojo_{j} and external effects, xjx_{j}, to generate input (as cjc_{j}), for an object model, fO​(⋅)f_{O}(\\cdot), which predicts how the interactions and dynamics influence the objects, pp.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1612.00222#S1.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/1612.00222/1612.00222v1/visualization_main2.png",
+        "caption": "Figure 2: Prediction rollouts. Each column contains three panels of three video frames (with motion blur), each spanning 1000 rollout steps. Columns 1-2 are ground truth and model predictions for n-body systems, 3-4 are bouncing balls, and 5-6 are strings. Each model column was generated by a single model, trained on the underlying states of a system of the size in the top panel. The middle and bottom panels show its generalization to systems of different sizes and structure. For n-body, the training was on 6 bodies, and generalization was to 3 and 12 bodies. For balls, the training was on 6 balls, and generalization was to 3 and 9 balls. For strings, the training was on 15 masses with 1 end pinned, and generalization was to 30 masses with 0 and 2 ends pinned. The URLs to the full videos of each rollout are in Table 1.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1612.00222#S3.F2"
+      }
+    ]
+  },
+  "paper-pilco": {
+    "sourceUrl": "https://icml.cc/2011/papers/323_icmlpaper.pdf",
+    "figures": []
+  },
+  "paper-compositional_dynamics": {
+    "sourceUrl": "https://arxiv.org/html/1612.00341",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/1612.00341/1612.00341v2/figures/Scenario.png",
+        "caption": "Figure 1: Physics Programs: We consider the space of physics programs over object-based representations under physical laws that are Markovian and translation-invariant. We consider each object in turn and predict its future state conditioned on the past states of itself and its context objects.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1612.00341#S2.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/1612.00341/1612.00341v2/figures/Scenarios_and_Model.png",
+        "caption": "Figure 2: Scenario and Models: This figure compares the NPE, the NP and the LSTM architectures in predicting the velocity of object 3 for an example scenario [a] of two heavy balls (cyan) and two light balls (yellow-green). Objects 2 and 4 are in object 3’s neighborhood, so object 1 is ignored. [b]: The NPE encoder consists of a pairwise layer (yellow) and a feedforward network (red) and its decoder (blue) is also a feedforward network. The input to the decoder is the concatenation of the summed pairwise encodings and the input state of object 3. [c]: The NP encoder is the same as the NPE encoder, but without the pairwise layer. The NP decoder is the same as the NPE decoder. The input to the decoder is the concatenation of the summed context encodings and the encoding of object 3. [d]: We shuffle the context objects inputted into the LSTM and use a binary flag to indicate whether an object is a context or focus object.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1612.00341#S2.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/1612.00341/1612.00341v2/figures/ICLR_Quantitative_Balls_nbrhd_analysis.png",
+        "caption": "Figure 3: Quantitative evaluation (balls): [a,b]: Prediction and generalization tasks. Top two rows: The cosine similarity and the relative error in magnitude. Bottom row: The MSE of velocity on the test set over the course of training. Because these worlds are chaotic systems, it is not surprising that all predictions diverge from the ground truth with time, but NPE consistently outperforms the other two baselines on all fronts, especially when testing on 6, 7, and 8 objects in the generalization task. The NPE’s performance continues to improve with training while the NPE-NN (an NPE without a neighborhood mask, see Sec. 3.4), NP and LSTM quickly plateau. We hypothesize that the NPE’s structured factorization of the state space guides it from wasting time exploring suboptimal programs. [c]: The NPE’s accuracy is significantly greater than the baseline models’ in mass inference. Notably, the NPE achieves similar inference performance whether in the prediction or generalization settings, further showcasing its strong generalization capabilities. The LSTM performs poorest, reaching just above random guessing (33% accuracy). [d]: We analyze the effectiveness of different neighborhood thresholds for the NPE on the constant-mass prediction task. The neighborhood threshold is quite robust from 3 to 5 ball radii.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1612.00341#S3.F3"
+      },
+      {
+        "url": "https://arxiv.org/html/1612.00341/1612.00341v2/figures/ICLR_Visualizations.png",
+        "caption": "Figure 4: Visualizations: The NPE scales to complex dynamics and world configurations while the NP and LSTM cannot. The masses are visualized as: cyan = 25, red = 5, yellow-green = 1. [a] Consider the collision in the 7 balls world (circled). In the ground truth, the collision happens between balls 1 and 2, and the NPE correctly predicts this. The NP predicts a slower movement for ball 1, so ball 2 overlaps with ball 3. The LSTM predicts a slower movement and incorrect angle off the world boundary, so ball 2 overlaps with ball 3. [b] At first glance, all models seem to handle collisions well in the “O” world (diamond), but when there are internal obstacles (cloud), only the NPE can successfully resolve collisions. This suggests that the NPE pairwise factorization handles object interactions well, letting it generalize to different world configurations, whereas the NP and LSTM have only memorized the geometry of the “O” world.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1612.00341#S3.F4"
+      }
+    ]
+  },
+  "paper-contact_graph": {
+    "sourceUrl": "https://proceedings.mlr.press/v205/allen23a.html",
+    "figures": []
+  },
+  "paper-pushing_equivariant": {
+    "sourceUrl": "https://proceedings.mlr.press/v205/kim23b.html",
+    "figures": []
+  },
+  "paper-graph_simulators": {
+    "sourceUrl": "https://arxiv.org/html/2002.09405",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2002.09405/2002.09405v2/title2_small.png",
+        "caption": "Figure 1: Rollouts of our GNS model for our Water-3D, Goop-3D and Sand-3D datasets. It learns to simulate rich materials at resolutions sufficient for high-quality rendering [video].",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2002.09405#S0.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2002.09405/2002.09405v2/schematic-fixed-6-s.png",
+        "caption": "Figure 2: (a) Our GNS predicts future states represented as particles using its learned dynamics model, dθd_{\\theta}, and a fixed update procedure. (b) The dθd_{\\theta} uses an “encode-process-decode” scheme, which computes dynamics information, YY, from input state, XX. (c) The Encoder constructs latent graph, G0G^{0}, from the input state, XX. (d) The Processor performs MM rounds of learned message-passing over the latent graphs, G0,…,GMG^{0},\\dots,G^{M}. (e) The Decoder extracts dynamics information, YY, from the final latent graph, GMG^{M}.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2002.09405#S0.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/2002.09405/2002.09405v2/longpic_2.png",
+        "caption": "Figure 3: We can simulate many materials, from (a) Goop over (b) Water to (c) Sand, and (d) their interaction with rigid obstacles (WaterRamps). We can even train a single model on (e) multiple materials and their interaction (MultiMaterial). We applied pre-trained models on several out-of-distribution tasks, involving (f) high-res turbulence (trained on WaterRamps), (g) multi-material interactions with unseen objects (trained on MultiMaterial), and (h) generalizing on significantly larger domains (trained on WaterRamps). In the two bottom rows, we show a comparison of our model’s prediction with the ground truth on the final frame for goop and sand, and on a representative mid-trajectory frame for water.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2002.09405#S5.F3"
+      },
+      {
+        "url": "https://arxiv.org/html/2002.09405/2002.09405v2/main_ablations_test.png",
+        "caption": "Figure 4: (left) Effect of different ablations (grey) against our model (red) on the one-step error (a,c,e,g,i) and the rollout error (b,d,f,h,j). Bars show the median seed performance averaged across the entire Goop test dataset. Error bars display lower and higher quartiles, and are shown for the default parameters. (right) Comparison of average performance of our GNS model to CConv. (k,l) Qualitative comparison between GNS (k) and CConv (l) in BoxBath after 50 rollout steps (video link). (m) Quantitative comparison of our GNS model (red) to the CConv model (grey) across the test set . For our model, we trained one or more seeds using the same set of hyper-parameters and show results for all seeds. For the CConv model we ran several variations including different radius sizes, noise levels, and number of unroll steps during training, and show the result for the best seed. Errors bars show the standard error of the mean across all of the trajectories in the test set (95% confidence level).",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2002.09405#S5.F4"
+      }
+    ]
+  },
+  "paper-particle_dynamics": {
+    "sourceUrl": "https://arxiv.org/html/1810.01566",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/1810.01566/1810.01566v2/teaser.png",
+        "caption": "Figure 1: Learning particle dynamics for control. (a) DPI-Nets learn particle interaction while dynamically building the interaction graph over time. (b) Build hierarchical graph for multi-scale effect propagation. (c) Multi-step message passing for handling instantaneous force propagation. (d) Perception and control with the learned model. Our system first reconstructs the particle-based shape from visual observation. It then uses gradient-based trajectory optimization to search for the actions that produce the most desired output.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1810.01566#S1.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/1810.01566/1810.01566v2/simu_quali_v3-compressed.png",
+        "caption": "Figure 2: Qualitative results on forward simulation. We compare the ground truth (GT) and the rollouts from HRN (Mrowca et al., 2018) and our model (DPI-Net) in four environments (FluidFall, BoxBath, FluidShake, and RiceGrip). The simulations from our DPI-Net are significantly better. We provide zoom-in views for a few frames to show details. Please see our video for more empirical results.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1810.01566#S4.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/1810.01566/1810.01566v2/control_quali-compressed.png",
+        "caption": "Figure 5: Qualitative results on control. (a) FluidShake - Manipulating a box of fluids to match a target shape. The Result and Target indicate the fluid shape when viewed from the cutaway view. (b) RiceGrip - Gripping a deformable object and molding it to a target shape. (c) RiceGrip in Real World - Generalize the learned dynamics and the control algorithms to the real world by doing online adaptation. The last two columns indicate the final shape viewed from the top.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1810.01566#S4.F5"
+      },
+      {
+        "url": "https://arxiv.org/html/1810.01566/1810.01566v2/generalization-compressed.png",
+        "caption": "Figure 7: Extrapolate generalization on fluids, rigid bodies, and deformable objects. The performance is evaluated by the MSE (×10−2\\times 10^{-2}) between the ground truth and rollouts from DPI-Nets. The blue bars denote the range of particle numbers that have been seen during training, which indicate interpolation performance. The red bars indicate extrapolation performance that our model can generalize to cases containing two times more particles than cases it has been trained on.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1810.01566#A2.F7"
+      }
+    ]
+  },
+  "paper-flexible_physics": {
+    "sourceUrl": "https://arxiv.org/html/1806.08047",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/1806.08047/1806.08047v2/fig1new.png",
+        "caption": "Figure 1: Predicting physical dynamics. Given past observations the task is to predict the future physical state of a system. In this example, a cube deforms as it collides with the ground. The top row shows the ground truth and the bottom row the prediction of our physics prediction network.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1806.08047#S1.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/1806.08047/1806.08047v2/hierarchy.png",
+        "caption": "Figure 2: Hierarchical graph-based object representation. An object is decomposed into particles. Particles (of the same color) are grouped into a hierarchy representing multiple object scales. Pairwise relations constrain particles in the same group and to ancestors and descendants.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1806.08047#S3.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/1806.08047/1806.08047v2/nice_examples_narrow_new.png",
+        "caption": "Figure 5: Prediction examples and ground truth. a) A cone bouncing off a plane. b) Parabolic motion of a bunny. A force is applied at the first frame. c) A cube falling on a slope. d) A cone colliding with a pentagonal prism. Both shapes were held-out. e) Three objects colliding on a plane. f) Falling block tower not trained on. g) A cloth drops and folds after hitting the floor. h) A fluid drop bursts on the ground. We strongly recommend watching the videos in the supplement.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1806.08047#S5.F5"
+      },
+      {
+        "url": "https://arxiv.org/html/1806.08047/1806.08047v2/mse.png",
+        "caption": "Figure 6: Quantitative evaluation. We compare the full HRN (global + local loss) to several baselines, namely local loss only, no preservation loss, no ϕH\\phi_{H}, no ϕC\\phi_{C}, no ϕF\\phi_{F}, 1 time step, fully connected graph and a MLP baseline. The line graphs from left to right show the mean squared error (MSE) between positions, delta positions and distance preservation accumulated over time. Our model has the lowest position and delta position error and a only slightly higher preservation error.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1806.08047#S5.F6"
+      }
+    ]
+  },
+  "paper-visual_foresight": {
+    "sourceUrl": "https://arxiv.org/html/1812.00568",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/1812.00568/1812.00568v1/images_general/overview_roughdraft.png",
+        "caption": "Figure 2: Overview of visual MPC. (top) At training time, interaction data is collected autonomously and used to train a video-prediction model. (bottom) At test time, this model is used for sampling-based planning. In this work we discuss three different choices for the planning objective.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1812.00568#S1.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/1812.00568/1812.00568v1/architecture_2.png",
+        "caption": "Figure 4: Forward pass through the recurrent SNA model. The red arrow indicates where the image from the first time step I0I_{0} is concatenated with the transformed images F^t+1←t⋄I^t\\hat{F}_{t+1\\leftarrow t}\\diamond\\hat{I}_{t} multiplying each channel with a separate mask to produce the predicted frame for step t+1t+1.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1812.00568#S4.F4"
+      },
+      {
+        "url": "https://arxiv.org/html/1812.00568/1812.00568v1/registration_singletime.png",
+        "caption": "Figure 5: Closed loop control is achieved by registering the current image ItI_{t} globally to the first frame I0I_{0} and the goal image IgI_{g}. In this example registration to I0I_{0} succeeds while registration to IgI_{g} fails since the object in IgI_{g} is too far away.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1812.00568#S5.F5"
+      },
+      {
+        "url": "https://arxiv.org/html/1812.00568/1812.00568v1/images_rfr/reg_over_time.png",
+        "caption": "Figure 7: Outputs of registration network. The first row shows the timesteps from left to right of a robot picking and moving a red bowl, the second row shows each image warped to the initial image via registration, and the third row shows the same for the goal image. A successful registration in this visualization would result in images that closely resemble the start- or goal image. In the first row, the locations where the designated pixel of the start image d0d_{0} and the goal image dgd_{g} are found are marked with red and blue crosses, respectively. It can be seen that the registration to the start image (red cross) is failing in the second to last time step, while the registration to the goal image (blue cross) succeeds for all time steps. The numbers in red, in the upper left corners indicate the trade off factors λ\\lambda between the views and are used as weighting factors for the planning cost. (Best viewed in PDF)",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1812.00568#S5.F7"
+      }
+    ]
+  },
+  "paper-dreamer_original": {
+    "sourceUrl": "https://arxiv.org/html/1912.01603",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/1912.01603/1912.01603v3/overview.png",
+        "caption": "Figure 1: Dreamer learns a world model from past experience and efficiently learns farsighted behaviors in its latent space by backpropagating value estimates back through imagined trajectories.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1912.01603#S1.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/1912.01603/1912.01603v3/figures/tasks/cup.png",
+        "caption": "(a) Cup",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1912.01603#S2.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/1912.01603/1912.01603v3/figures/tasks/cup.png",
+        "caption": "(a) Cup",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1912.01603#S2.F2.sf1"
+      },
+      {
+        "url": "https://arxiv.org/html/1912.01603/1912.01603v3/figures/tasks/acrobot.png",
+        "caption": "(b) Acrobot",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1912.01603#S2.F2.sf2"
+      }
+    ]
+  },
+  "paper-daydreamer": {
+    "sourceUrl": "https://arxiv.org/html/2206.14176",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2206.14176/2206.14176v1/figures/tasks/a1.jpg",
+        "caption": "(a) A1 Quadruped Walking",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2206.14176#S0.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2206.14176/2206.14176v1/figures/tasks/a1.jpg",
+        "caption": "(a) A1 Quadruped Walking",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2206.14176#S0.F1.sf1"
+      },
+      {
+        "url": "https://arxiv.org/html/2206.14176/2206.14176v1/figures/tasks/ur5.jpg",
+        "caption": "(b) UR5 Visual Pick Place",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2206.14176#S0.F1.sf2"
+      },
+      {
+        "url": "https://arxiv.org/html/2206.14176/2206.14176v1/figures/tasks/xarm.jpg",
+        "caption": "(c) XArm Visual Pick Place",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2206.14176#S0.F1.sf3"
+      }
+    ]
+  },
+  "paper-tdmpc": {
+    "sourceUrl": "https://arxiv.org/html/2203.04955",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2203.04955/2203.04955v2/overview.png",
+        "caption": "Figure 1: Overview. (Top) We present a framework for MPC using a task-oriented latent dynamics model and value function learned jointly by temporal difference learning. We perform trajectory optimization over model rollouts and use the value function for long-term return estimates. (Bottom) Episode return of our method, SAC, and MPC with a ground-truth simulator on challenging, high-dimensional Humanoid and Dog tasks (Tassa et al., 2018). Mean of 5 runs; shaded areas are 95%95\\% confidence intervals.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2203.04955#S1.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2203.04955/2203.04955v2/told.png",
+        "caption": "Figure 2: Training our TOLD model. A trajectory Γ0:H\\Gamma_{0:H} of length HH is sampled from a replay buffer, and the first observation 𝐬0\\mathbf{s}_{0} is encoded by hθh_{\\theta} into a latent representation 𝐳0\\mathbf{z}_{0}. Then, TOLD recurrently predicts the following latent states 𝐳1,𝐳2,…,𝐳H\\mathbf{z}_{1},\\mathbf{z}_{2},\\dots,\\mathbf{z}_{H}, as well as a value q^\\hat{q}, reward r^\\hat{r}, and action 𝐚^\\hat{\\mathbf{a}} for each latent state, and we optimize TOLD using Equation 7. Subsequent observations are encoded using target net hθ−h_{\\theta^{-}} (θ−\\theta^{-}: slow-moving average of θ\\theta) and used as latent targets only during training (illustrated in gray).",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2203.04955#S4.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/2203.04955/2203.04955v2/dmcontrol.png",
+        "caption": "Figure 3: DMControl tasks. Return of our method (TD-MPC) and baselines on 15 state-based continuous control tasks from DMControl (Tassa et al., 2018). Mean of 5 runs; shaded areas are 95%95\\% confidence intervals. In the top left, we visualize results averaged across all 15 tasks. We observe especially large performance gains on tasks with complex dynamics, e.g., the Quadruped and Acrobot tasks.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2203.04955#S4.F3"
+      },
+      {
+        "url": "https://arxiv.org/html/2203.04955/2203.04955v2/pixels.png",
+        "caption": "Figure 4: Learning from pixels. Return of our method (TD-MPC) and state-of-the-art algorithms on 12 challenging image-based DMControl tasks. We follow prior work (Hafner et al., 2020b; Hafner et al., 2020a; Yarats et al., 2021) and use an action repeat of 2 for all tasks. Compared to the DMControl 100k benchmark shown in Table 1, we here consider more difficult tasks with up to 30×30\\times more data. Results for DrQ-v2 and Dreamer-v2 are obtained from Yarats et al. (2021); Hafner et al. (2020a), results for DrQ are partially obtained from Kostrikov et al. (2020), and results for CURL are reproduced using their publicly available implementation (Srinivas et al., 2020). While baselines use task-dependent hyperparameters, TD-MPC uses the same hyperparameters for all tasks. Mean of 5 runs; shaded areas are 95% confidence intervals. TD-MPC consistently outperforms CURL and DrQ, and is competitive with DrQ-v2 and Dreamer-v2.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2203.04955#S5.F4"
+      }
+    ]
+  },
+  "paper-softgym": {
+    "sourceUrl": "https://proceedings.mlr.press/v155/lin21a.html",
+    "figures": []
+  },
+  "paper-tdmpc2": {
+    "sourceUrl": "https://arxiv.org/html/2310.16828",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2310.16828/2310.16828v2/visualizations/dog-trot.png",
+        "caption": "Figure 2: Tasks. TD-MPC2 performs 𝟏𝟎𝟒\\mathbf{104} diverse tasks from (left to right) DMControl (Tassa et al., 2018), Meta-World (Yu et al., 2019), ManiSkill2 (Gu et al., 2023), and MyoSuite (Caggiano et al., 2022), with a single set of hyperparameters. See Appendix B for visualization of all tasks.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2310.16828#S1.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/2310.16828/2310.16828v2/tdmpc2.png",
+        "caption": "Figure 3: The TD-MPC2 architecture. Observations 𝐬\\mathbf{s} are encoded into their (normalized) latent representation 𝐳\\mathbf{z}. The model then recurrently predicts actions 𝐚^\\hat{\\mathbf{a}}, rewards r^\\hat{r}, and terminal values q^\\hat{q}, without decoding future observations.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2310.16828#S3.F3"
+      },
+      {
+        "url": "https://arxiv.org/html/2310.16828/2310.16828v2/visualizations/grid.png",
+        "caption": "Figure 11: Task visualizations. Visualization of a random initial state for each of the 𝟏𝟎𝟒\\mathbf{104} tasks that we consider. Tasks vary greatly in objective, embodiment, and action space. Visit https://tdmpc2.com for videos of TD-MPC2 performing each task. See Appendix C for task details.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2310.16828#A2.F11"
+      }
+    ]
+  },
+  "paper-blind_fem": {
+    "sourceUrl": "https://doi.org/10.3389/frobt.2020.00073",
+    "figures": []
+  },
+  "paper-chainqueen": {
+    "sourceUrl": "https://arxiv.org/html/1810.01054",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/1810.01054/1810.01054v1/figures/simreal.png",
+        "caption": "Fig. 3: Experiments on the pneumatic leg. Row (A, B) Footage and simulator results of a bouncing experiment with the leg dropping at 15 cm. Row (C, D) Actuation test.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1810.01054#S4.F3"
+      },
+      {
+        "url": "https://arxiv.org/html/1810.01054/1810.01054v1/figures/robotA.jpg",
+        "caption": "Fig. 4: A soft 2D walker with controller optimized using gradient descent, aiming to achieve a maximum distance after 600600 simulation steps. The walker has four actuators (left, marked by letter ‘A’s) with each capable of stretching or compressing in the vertical direction. The full walking animation (middle and right) is available in the video.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1810.01054#S5.F4"
+      },
+      {
+        "url": "https://arxiv.org/html/1810.01054/1810.01054v1/figures/robotB.jpg",
+        "caption": "(a) Actuation config",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1810.01054#S5.F5"
+      },
+      {
+        "url": "https://arxiv.org/html/1810.01054/1810.01054v1/figures/robotB.jpg",
+        "caption": "(a) Actuation config",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1810.01054#S5.F5.sf1"
+      }
+    ]
+  },
+  "paper-dual_bayesian": {
+    "sourceUrl": "https://www.jmlr.org/papers/v17/15-162.html",
+    "figures": []
+  },
+  "paper-difftaichi": {
+    "sourceUrl": "https://arxiv.org/html/1910.00935",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/1910.00935/1910.00935v3/figures/net.png",
+        "caption": "Figure 1: Left: Our language allows us to seamlessly integrate a neural network (NN) controller and a physical simulation module, and update the weights of the controller or the initial state parameterization (blue). Our simulations typically have 512∼2048512\\sim 2048 time steps, and each time step has up to one thousand parallel operations. Right: 10 differentiable simulators built with DiffTaichi.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1910.00935#S1.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/1910.00935/1910.00935v3/figures/pipeline.png",
+        "caption": "Figure 2: Left: The DiffTaichi system. We reuse some infrastructure (white boxes) from Taichi, while the blue boxes are our extensions for differentiable programming. Right: The tape records kernel launches and replays the gradient kernels in reverse order during backpropagation.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1910.00935#S3.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/1910.00935/1910.00935v3/figures/toi.png",
+        "caption": "Figure 4: How gradients can go wrong with naive time integrators. For clarity we use a large Δ​t\\Delta t here. Left: Since collision detection only happens at multiples of Δ​t\\Delta t (2​Δ​t2\\Delta t in this case), lowering the initial position of the ball (light blue) leads to a lowered final position. Middle Left: By improving the time integrator to support continuous time of impact (TOI), collisions can be detected at any time, e.g. 1.9​Δ​t1.9\\Delta t (light red). Now the blue ball ends up higher than the green one. Middle Right: Although the two time integration techniques lead to almost identical forward results (in practice Δ​t\\Delta t is small), the naive time integrator gives an incorrect gradient of 11, but adding TOI yields the correct gradient. Please see our supplemental video for a better demonstration. [Reproduce: python3 rigid_body_toi.py] Right: When zooming in, the loss of the naive integrator is decreasing, and the saw-tooth pattern explains the positive gradients. [Reproduce: python3 rigid_body_toi.py zoom]",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1910.00935#S4.F4"
+      },
+      {
+        "url": "https://arxiv.org/html/1910.00935/1910.00935v3/figures/diffmpm.png",
+        "caption": "Figure 6: Controller optimization with our differentiable continuum simulators. Left: the 2D robot with four muscles. Middle: A 3D robot with 16 muscles and 30K particles crawling on the ground. [Reproduce: python3 [diffmpm/diffmpm3d].py] Right: We couple the robot (30K particles) and the liquid simulator (13K particles), and optimize its open-loop controller in this difficult situation.[Reproduce: python3 liquid.py]",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1910.00935#A5.F6"
+      }
+    ]
+  },
+  "paper-plasticinelab": {
+    "sourceUrl": "https://arxiv.org/html/2104.03311",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2104.03311/2104.03311v1/figures/intro.jpg",
+        "caption": "Figure 1: Left: A child deforming a piece of plasticine into a thin pie using a rolling pin. Right: The challenging RollingPin scene in PlasticineLab. The agent needs to flatten the material by rolling the pin back and forth, so that the plasticine deforms into the target shape.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2104.03311#S1.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2104.03311/2104.03311v1/figures/tasks.jpg",
+        "caption": "Figure 2: Tasks and reference solutions of PlasticineLab. Certain tasks require multi-stage planning.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2104.03311#S3.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/2104.03311/2104.03311v1/fig-v3.png",
+        "caption": "Figure 4: Rewards and their variances in each task w.r.t. the number of episodes spent on training. We clamp the reward to be greater than 00 for a better illustration.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2104.03311#S5.F4"
+      }
+    ]
+  },
+  "paper-spi_active": {
+    "sourceUrl": "https://proceedings.mlr.press/v305/sobanbabu25a.html",
+    "figures": []
+  },
+  "paper-asid": {
+    "sourceUrl": "https://arxiv.org/html/2404.12308",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2404.12308/2404.12308v2/money_figure_asid_puck.png",
+        "caption": "Figure 1: Asid: A depiction of our proposed process of active exploration for system identification, from learning exploration policies to real-world deployment.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2404.12308#S0.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2404.12308/2404.12308v2/money_figure_asid.png",
+        "caption": "Figure 2: Overview of Asid: (1) Train an exploration policy πexp\\pi_{\\mathrm{exp}} that maximizes the Fisher information, leveraging the vast amount of cheap simulation data. (2) Roll out πexp\\pi_{\\mathrm{exp}} in real to collect informative data that can be used to (3) run system identification to identify physics parameters and reconstruct, e.g., geometric, collision, and kinematic properties. (4) Train a task-specific policy πtask\\pi_{\\mathrm{task}} in the updated simulator and (5) zero-shot transfer πtask\\pi_{\\mathrm{task}} to the real world.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2404.12308#S3.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/2404.12308/2404.12308v2/figs/rod_render.png",
+        "caption": "(a) Rod balancing",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2404.12308#S5.F3"
+      },
+      {
+        "url": "https://arxiv.org/html/2404.12308/2404.12308v2/figs/rod_render.png",
+        "caption": "(a) Rod balancing",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2404.12308#S5.F3.sf1"
+      }
+    ]
+  },
+  "paper-universal_osi": {
+    "sourceUrl": "https://www.roboticsproceedings.org/rss13/p48.pdf",
+    "figures": []
+  },
+  "paper-safe_exploration_gp": {
+    "sourceUrl": "https://arxiv.org/html/1606.04753",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/1606.04753/1606.04753v2/no_ergodic_exploration.png",
+        "caption": "(c) Non-ergodic",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1606.04753#S5.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/1606.04753/1606.04753v2/no_ergodic_exploration.png",
+        "caption": "(c) Non-ergodic",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1606.04753#S5.F2.sf3"
+      },
+      {
+        "url": "https://arxiv.org/html/1606.04753/1606.04753v2/no_safe_exploration.png",
+        "caption": "(d) Unsafe",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1606.04753#S5.F2.sf4"
+      },
+      {
+        "url": "https://arxiv.org/html/1606.04753/1606.04753v2/rand_exploration.png",
+        "caption": "(e) Random",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1606.04753#S5.F2.sf5"
+      }
+    ]
+  },
+  "paper-safe_stability": {
+    "sourceUrl": "https://arxiv.org/html/1705.08551",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/1705.08551/1705.08551v3/set_example_0.png",
+        "caption": "(a) Initial safe set (in red).",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1705.08551#S3.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/1705.08551/1705.08551v3/set_example_0.png",
+        "caption": "(a) Initial safe set (in red).",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1705.08551#S3.F1.sf1"
+      },
+      {
+        "url": "https://arxiv.org/html/1705.08551/1705.08551v3/levelset.png",
+        "caption": "(a) Estimated safe set.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1705.08551#S4.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/1705.08551/1705.08551v3/levelset.png",
+        "caption": "(a) Estimated safe set.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1705.08551#S4.F2.sf1"
+      }
+    ]
+  },
+  "paper-meta_adapt": {
+    "sourceUrl": "https://arxiv.org/html/1803.11347",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/1803.11347/1803.11347v6/pictures/roach_adapt/roach_leg_turf_compressed.jpg",
+        "caption": "Figure 1: We implement our sample-efficient meta-reinforcement learning algorithm on a real legged millirobot, enabling online adaptation to new tasks and unexpected occurrences such as losing a leg (shown here), novel terrains and slopes, errors in pose estimation, and pulling payloads.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1803.11347#S1.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/1803.11347/1803.11347v6/pictures/envs/crippled_cheetah.png",
+        "caption": "Algorithm 1 Model-Based Meta-Reinforcement Learning (train time)",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1803.11347#S4.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/1803.11347/1803.11347v6/pictures/envs/crippled_cheetah.png",
+        "caption": "Algorithm 2 Online Model Adaptation (test time)",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1803.11347#S4.F2.fig1"
+      },
+      {
+        "url": "https://arxiv.org/html/1803.11347/1803.11347v6/pictures/hist.png",
+        "caption": "Figure 3: Histogram of normalized KK-step model prediction errors of GrBAL, showing the improvement of the post-update model’s predictions over the pre-update ones.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1803.11347#S6.F3"
+      }
+    ]
+  },
+  "paper-self_modeling": {
+    "sourceUrl": "https://doi.org/10.1126/science.1133687",
+    "figures": []
+  },
+  "paper-pearl": {
+    "sourceUrl": "https://arxiv.org/html/1903.08254",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/1903.08254/1903.08254v1/core-results-full-time.png",
+        "caption": "Figure 9: Meta-learning continuous control. Test task performance vs. samples collected during meta-training. While in the main paper we truncate the x-axis to better illustrate the performance of PEARL, here we plot PEARL against the on-policy methods run for the full number of time steps (1​e​81e8). PEARL is 2020-100100 times more sample efficient. Note that the x-axis is in log scale.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1903.08254#S7.F9"
+      }
+    ]
+  },
+  "paper-occam": {
+    "sourceUrl": "https://proceedings.mlr.press/v270/sanghvi25a.html",
+    "figures": []
+  },
+  "paper-varibad": {
+    "sourceUrl": "https://arxiv.org/html/1910.08348",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/1910.08348/1910.08348v2/images/gridworld/task.png",
+        "caption": "(a) Environment",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1910.08348#S1.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/1910.08348/1910.08348v2/images/gridworld/task.png",
+        "caption": "(a) Environment",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1910.08348#S1.F1.fig1"
+      },
+      {
+        "url": "https://arxiv.org/html/1910.08348/1910.08348v2/images/gridworld/task.png",
+        "caption": "(a) Environment",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1910.08348#S1.F1.sf1"
+      },
+      {
+        "url": "https://arxiv.org/html/1910.08348/1910.08348v2/images/gridworld/bayes_opt.png",
+        "caption": "(b) Bayes- Optimal",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1910.08348#S1.F1.sf2"
+      }
+    ]
+  },
+  "paper-mpc_classic": {
+    "sourceUrl": "https://doi.org/10.1016/s0005-1098(99)00214-9",
+    "figures": []
+  },
+  "paper-belief_planning": {
+    "sourceUrl": "https://doi.org/10.1177/0278364912456319",
+    "figures": []
+  },
+  "paper-rma": {
+    "sourceUrl": "https://arxiv.org/html/2107.04034",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2107.04034/2107.04034v1/rma-method-1.png",
+        "caption": "Fig. 1: RMA consists of two subsystems - the base policy π\\pi and the adaptation module ϕ\\phi. Top: RMA is trained in two phases. In the first phase, the base policy π\\pi takes as input the current state xtx_{t}, previous action at−1a_{t-1} and the privileged environmental factors ete_{t} which is encoded into the latent extrinsics vector ztz_{t} using the environmental factor encoder μ\\mu. The base policy is trained in simulation using model-free RL. In the second phase, the adaptation module ϕ\\phi is trained to predict the extrinsics zt^\\hat{z_{t}} from the history of state and actions via supervised learning with on-policy data. Bottom: At deployment, the adaptation module ϕ\\phi generates the extrinsics z^t\\hat{z}_{t} at 10Hz, and the base policy generates the desired joint positions at 100Hz which are converted to torques using A1’s PD controller. Since the adaptation module runs at a lower frequency, the base policy consumes the most recent extrinsics vector z^t\\hat{z}_{t} predicted by the adaptation module to predict ata_{t}. This asynchronous design was critical for seamless deployment on low-cost robots like A1 with limited on-board compute. Videos at: https://ashish-kmr.github.io/rma-legged-robots/",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2107.04034#S0.F1a"
+      },
+      {
+        "url": "https://arxiv.org/html/2107.04034/2107.04034v1/indoors-1.png",
+        "caption": "Fig. 2: We evaluate RMA in several out-of-distribution setups in the real world. We compare RMA to A1’s controller and RMA without the adaptation module. We find that RMA steps down a height of 15cm with 80% success rate and walks over unseen deformable surfaces, such as a memory foam mattress and a slightly uneven foam with 100% success rate. It is also able to successfully climb inclines and steps. A1’s controller fails to walk over uneven foam. At the bottom, we also analyze the payload carrying limits of the three methods. We see that the A1 controller’s performance starts degrading at 8Kg payload capacity. RMA w/o adaptation fails to move for payloads more than 8Kg, but rarely falls. For reference, A1 robot weights 12Kg. Overall, the proposed method consistently dominates the baseline methods. The numbers reported are averaged over 5 trials.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2107.04034#S3.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/2107.04034/2107.04034v1/friction-analysis-fig.png",
+        "caption": "Fig. 3: We analyze RMA as the robot walks over an oily plastic sheet with additional plastic covering on its feet. We plot the torque of the knee and the gait pattern which indicates the contact of the four feet (F/R denotes Front/Rear and R/L denotes Right/Left). The bottom plot shows median filtered 1s​t1^{st} and 5t​h5^{th} components of the extrinsics vector z^\\hat{z} predicted by the adaptation module. When the robot enters the slippery patch we see a change in the two components of the extrinsics vector z^\\hat{z}, indicating that the slip event has been detected by the adaptation module. Note that post adaptation, the recovered gait time period is similar to the original, the torque magnitudes have increased and z^\\hat{z} continues to capture the fact that the surface is still slippery. RMA was successful in 90% of the runs over oily patch.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2107.04034#S3.F3"
+      },
+      {
+        "url": "https://arxiv.org/html/2107.04034/2107.04034v1/figures/mass-analysis-1.jpg",
+        "caption": "Fig. S3: We analyze the change in behavior of RMAas we throw a payload of 5kg on the back of the robot. As a note, we have flipped the images so that that movement appears from left to right which is why the label on the sandbag appears to be 2Kg. We plot the torque profile of the knee and the gait pattern. The bottom plot shows median filtered 2n​d2^{nd} and 7t​h7^{th} components of the extrinsics vector z^\\hat{z} predicted by the adaptation module. When the 5kg payload is thrown on the back of the robot, we see a dip in the center of mass of the robot, which the adaptation module subsequently recovers from. In the bottom plot, we see a jump in response in the plotted components of the estimated extrinsics vector, indicating that the additional payload has been detected by the adaptation module. Note that post adaptation, the recovered gait time period is roughly similar to the original, the torque magnitudes have increased and the extrinsics vector continues to capture the presence of the 5Kg payload on the back of the robot.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2107.04034#S5.F3"
+      }
+    ]
+  },
+  "paper-ewc": {
+    "sourceUrl": "https://arxiv.org/html/1612.00796",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/1612.00796/1612.00796v2/Atari10-individualGames.png",
+        "caption": "Figure 4: Score in the individual games as a function of steps played in that game. The black baseline curves show learning on individual games alone.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1612.00796#S4.F4"
+      }
+    ]
+  },
+  "paper-survey_wm_robot": {
+    "sourceUrl": "https://arxiv.org/html/2605.00080",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2605.00080/2605.00080v1/intro2_crop.png",
+        "caption": "Figure 1: Overview of the organization of this survey. Section 3 reviews how world models are coupled with robot policies from an architectural perspective. Section 4 examines world models as simulators from an application perspective. Section 5 focuses on robotic video world models and organizes the literature by world-modeling capability.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2605.00080#S1.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2605.00080/2605.00080v1/develop_crop.png",
+        "caption": "Figure 2: Temporal evolution of representative works on world models for robotic policy learning. The upper branch summarizes the progression of world model for policy methods, showing a trend from early decoupled video-generation-plus-IDM pipelines toward tighter integration through single-backbone, MoE/MoT, unified VLA, and latent world-modeling designs. The lower branch summarizes the progression of world model as simulator methods, where world models evolve from rollout-based validation and candidate evaluation into learned simulators for policy reinforcement learning, post-training, and co-evolving optimization. These trends should be understood as dominant directions rather than strictly sequential replacements.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2605.00080#S1.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/2605.00080/2605.00080v1/wam_compare_crop.png",
+        "caption": "Figure 3: Representative architectural paradigms for using world models as policies. (a) IDM-style. A video generation model first predicts future observations, and an inverse dynamics model then recovers actions from the predicted visual trajectory, yielding a decoupled predict-then-act pipeline. (b) Single-backbone-style. Observation and action tokens are processed within a unified shared backbone, so future prediction and action generation are modeled jointly in a common latent space. (c) MoT-style. Video and action experts remain partially specialized, while cross-modal interaction is achieved through shared joint attention, enabling deeper coupling between world modeling and policy generation.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2605.00080#S3.F3"
+      },
+      {
+        "url": "https://arxiv.org/html/2605.00080/2605.00080v1/umm_lwm_crop.png",
+        "caption": "Figure 4: Two MLLM-based routes for internalizing world modeling into policy learning. (a) Unified Vision-Language-Action model. A unified multimodal model jointly processes observation and language, and is trained to produce action together with auxiliary future-oriented outputs such as textual reasoning or visual prediction. (b) Latent-space world modeling for VLA. Instead of explicitly predicting future images, the model internalizes future dynamics as a compact world representation or world modeling inside the same MLLM backbone, and then maps this latent predictive knowledge to action.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2605.00080#S3.F4"
+      }
+    ]
+  },
+  "paper-survey_worldaction": {
+    "sourceUrl": "https://arxiv.org/html/2609.16074",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2609.16074/2609.16074v1/wam_background.png",
+        "caption": "Fig. 2: Conceptual overview of four foundational threads behind WAMs: (a) world models learn latent dynamics by predicting the next state from current state and action; (b) video generative models predict future visual observations conditioned on visual history and language instruction; (c) latent action pretraining infers latent actions from consecutive frames and uses them to model latent transitions; and (d) VLAs generate future action sequences directly from state and language instructions. (The third-row illustrations are adapted from the corresponding papers cited in each thread.)",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2609.16074#S2.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/2609.16074/2609.16074v1/wam_component.png",
+        "caption": "Fig. 3: Component-level taxonomy for World-Action Models. The architecture can be viewed through four functional modules: a language interface that provides task conditioning, a visual encoder that defines the predictive state, a predictive backbone that carries dynamics, and an action decoder that converts predicted futures into executable controls.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2609.16074#S2.F3"
+      },
+      {
+        "url": "https://arxiv.org/html/2609.16074/2609.16074v1/wam_paradigms.png",
+        "caption": "Fig. 4: Transition Modeling Paradigms. Joint prediction couples future observation and action generation within a shared process, whereas the inverse dynamics paradigm factorizes this transition by first imagining future states and then inferring executable actions.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2609.16074#S3.F4"
+      },
+      {
+        "url": "https://arxiv.org/html/2609.16074/2609.16074v1/wam_models.png",
+        "caption": "Fig. 5: Taxonomy of WAM Architectures. Existing models can be categorized along two orthogonal axes: architectural design and transition modeling paradigm. Structurally, end-to-end models (a, b) process all modalities within a unified backbone, whereas dual systems (c, d) explicitly separate visual and action experts. In terms of transition modeling, joint prediction approaches (a, c) generate future observations and actions simultaneously, while inverse dynamics approaches (b, d) follow a factorized, predict-then-act sequential generation.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2609.16074#S3.F5"
+      }
+    ]
+  },
+  "paper-hypercrl": {
+    "sourceUrl": "https://arxiv.org/html/2009.11997",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2009.11997/2009.11997v3/Corl2020Overview-crop.png",
+        "caption": "Fig. 1: Overview of our proposed method HyperCRL",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2009.11997#S1.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2009.11997/2009.11997v3/pusher_env.png",
+        "caption": "(a) Initial and goal poses of the block.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2009.11997#S5.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/2009.11997/2009.11997v3/pusher_env.png",
+        "caption": "(a) Initial and goal poses of the block.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2009.11997#S5.F2.sf1"
+      },
+      {
+        "url": "https://arxiv.org/html/2009.11997/2009.11997v3/door_env.png",
+        "caption": "Fig. 3: Setup of Door Environment. For round and lever handles, the robot must first rotate the handle clockwise before pulling the door open. Additionally, we introduce two more tasks by flipping the rotational direction to counter-clockwise for the round and lever handles.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2009.11997#S5.F3"
+      }
+    ]
+  },
+  "paper-drago": {
+    "sourceUrl": "https://arxiv.org/html/2503.04256",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2503.04256/2503.04256v4/crl_method1.png",
+        "caption": "Figure 2: The two-step process of how DRAGO retain and aggregate the knowledge learned from prior tasks for the world model. Step 1 involves Synthetic Experience Rehearsal, where synthetic state-action pairs are generated from the previous tasks’ generative model Gi−1​(z)G_{i-1}(z), and next states s^′\\hat{s}^{\\prime} are predicted using the previous transition model Ti−1T_{i-1}. Step 2 introduces Regaining Memories through Exploration, where an intrinsic reward rcontir_{\\text{cont}}^{i} encourages the agent to explore states where the previous transition model Ti−1T_{i-1} performs well, while penalizing states that the current model TiT_{i} already predicts accurately. Together, these components allow the agent to retain and transfer knowledge across tasks.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2503.04256#S3.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/2503.04256/2503.04256v4/crl_env.png",
+        "caption": "Figure 3: Visualization of the evaluated domains. Task names in Blue denote the continual training tasks; Task names in Red denote the test tasks. We train and test all the tasks in the order of left to right as in the figure. E.g., we train the cheetah agent in the order of run, jump and backward. And after training on jump, we test on jump2run and jump&run.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2503.04256#S4.F3"
+      },
+      {
+        "url": "https://arxiv.org/html/2503.04256/2503.04256v4/crl_heatmaps.png",
+        "caption": "Figure 4: DRAGO reduces the catastrophic forgetting from previous tasks, illustrated bt the prediction score of the learned world models across the entire gridworld after each task. Light color indicates higher prediction accuracy. The heatmaps compare the performance of naive continual training of TDMPC (top row), DRAGO without Synthetic Experience Rehearsal (mid row), with our proposed full DRAGO method (bottom row) after Tasks 1 to 4. The results show that continual MBRL suffers from significant forgetting, maintaining accuracy only in regions relevant to the current task, whereas DRAGO effectively retains knowledge from previous tasks.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2503.04256#S4.F4"
+      },
+      {
+        "url": "https://arxiv.org/html/2503.04256/2503.04256v4/crl_exp1.png",
+        "caption": "Figure 5: We evaluate the continual learning transfer performance on 12 tasks (3 domains, 4 tasks each) that are not seen during the agent’s previous training. Each plot corresponds to a single test task, and the agent’s performance is tracked as it learns that task from scratch, using the retained world model. For each test task of MiniGrid, the agent starts in one room and have to move to the goal in another room. E.g., Transfer 3to4 after 4 means that after sequentially training on four tasks, the agent is tested on a new task where it starts in room 3 and the target position is in room 4. For each test task of Cheetah & Walker, the agent has to start from a state in one locomotion mode and the goal is to switch to another mode. E.g., Jump2runforward after Jump means that after training on Cheetah-Jump, the agent is tested on a new task where it starts in one state of the jumping mode, and the goal is to run forward.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2503.04256#S4.F5"
+      }
+    ]
+  },
+  "paper-model_learning_review": {
+    "sourceUrl": "https://doi.org/10.1007/s10339-011-0404-1",
+    "figures": []
+  },
+  "paper-e2c_correct": {
+    "sourceUrl": "https://arxiv.org/html/1506.07365",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/1506.07365/1506.07365v3/plane_latent_3.png",
+        "caption": "Figure 2: The true state space of the planar system (left) with examples (obstacles encoded as circles) and the inferred spaces (right) of different models. The spaces are spanned by generating images for every valid position of the agent and embedding them with the respective encoders.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1506.07365#S3.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/1506.07365/1506.07365v3/pole_rec_top.png",
+        "caption": "Figure 3: (a) The true state space of the inverted pendulum task overlaid with a successful trajectory taken by the E2C agent. (b) The learned latent space. (c) The trajectory from (a) traced out in the latent space. (d) Images 𝐱\\mathbf{x} and reconstructions 𝐱^\\hat{\\mathbf{x}} showing current positions (right) and history (left).",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1506.07365#S3.F3"
+      },
+      {
+        "url": "https://arxiv.org/html/1506.07365/1506.07365v3/arm_traj.png",
+        "caption": "Figure 4: Left: Trajectory from the cart-pole domain. Only the first image (green) is “real”, all other images are “dreamed up” by our model. Notice discretization artifacts present in the real image. Right: Exemplary observed (with history image omitted) and predicted images (including the history image) for a trajectory in the visual robot arm domain with the goal marked in red.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1506.07365#S3.F4"
+      },
+      {
+        "url": "https://arxiv.org/html/1506.07365/1506.07365v3/plane_trajectories.png",
+        "caption": "Figure 5: Generated “dreamed” trajectories of different models for the plane task (from left to right). The opacity of the obstacles has been lowered in this depiction for better visibility of the agent.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/1506.07365#A2.F5"
+      }
+    ]
+  },
+  "paper-safe_explore_mpc_correct": {
+    "sourceUrl": "https://arxiv.org/html/1803.08287",
+    "figures": []
+  },
+  "paper-collab-2612_08235": {
+    "sourceUrl": "https://arxiv.org/html/2612.08235",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2612.08235/2612.08235v1/fig01_overview.png",
+        "caption": "Figure 1. UMBRA overview. Brief robot-body contact redirects future motion through proprioceptive inference and uncertainty-aware editing. Evaluation covers simulation, real-robot experiments, and collaborative disassembly.Changes undetected by the robot motivate physical motion correction. A four-stage workflow connects body-wide contact, correction inference, future-motion editing, and updates across contacts. The lower panels show simulation scenes and success rates under contact budgets, real-robot snapshots and benchmark comparisons, and two sequences of collaborative-disassembly snapshots.",
+        "alt": "Changes undetected by the robot motivate physical motion\ncorrection. A four-stage workflow connects body-wide contact, correction\ninference, future-motion editing, and updates across contacts. The lower\npanels show simulation scenes and success rates under contact budgets,\nreal-robot snapshots and benchmark comparisons, and two sequences of\ncollaborative-disassembly snapshots.",
+        "sourceUrl": "https://arxiv.org/html/2612.08235#S0.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2612.08235/2612.08235v1/fig03_sim_redirection.png",
+        "caption": "Figure 3. Simulation scenario for motion redirection under a brief simulated physical correction.An external force correction is applied to the robot arm before the nominal motion encounters a displaced obstacle. The gray dashed nominal path intersects the cylinder, while the dark-green corrected path bypasses it.",
+        "alt": "An external force correction is applied to the robot arm\nbefore the nominal motion encounters a displaced obstacle. The gray dashed\nnominal path intersects the cylinder, while the dark-green corrected path\nbypasses it.",
+        "sourceUrl": "https://arxiv.org/html/2612.08235#S5.F3"
+      },
+      {
+        "url": "https://arxiv.org/html/2612.08235/2612.08235v1/fig04_sim_inference.png",
+        "caption": "Figure 4. Body-wide correction inference in simulation across robot links and contact durations: (a) sampled surface contact locations, (b) usable-edit rate, (c) force-direction error, and (d) empirical coverage of the nominal 95% uncertainty region.Contact locations on the robot surface, a link-by-duration usable-edit heatmap, link-wise direction-error box plots, and empirical coverage intervals relative to a nominal 95 percent level.",
+        "alt": "Contact locations on the robot surface, a link-by-duration\nusable-edit heatmap, link-wise direction-error box plots, and empirical\ncoverage intervals relative to a nominal 95 percent level.",
+        "sourceUrl": "https://arxiv.org/html/2612.08235#S5.F4"
+      },
+      {
+        "url": "https://arxiv.org/html/2612.08235/2612.08235v1/fig05_sim_layouts.png",
+        "caption": "Figure 5. Simulated UMBRA motion redirection after obstacle relocation under a 5​s5\\,\\mathrm{s} cumulative contact budget.Thirty-two tabletop scenes arranged in four rows and eight columns, showing relocated obstacles and color-coded corrected trajectories. Failed corrections are marked by red crosses.",
+        "alt": "Thirty-two tabletop scenes arranged in four rows and eight\ncolumns, showing relocated obstacles and color-coded corrected\ntrajectories. Failed corrections are marked by red crosses.",
+        "sourceUrl": "https://arxiv.org/html/2612.08235#S5.F5"
+      }
+    ]
+  },
+  "paper-collab-2612_06044": {
+    "sourceUrl": "https://arxiv.org/html/2612.06044",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2612.06044/2612.06044v1/fig1_teaser.png",
+        "caption": "Fig. 1: SeeingTouch grounds tactile feedback in vision. Heterogeneous tactile signals are mapped to a shared contact representation and displayed on a gripper-mounted RGB LED matrix observed by the robot’s cameras. Middle: six-task manipulation success (840 trials). Bottom: Gear and Peg success across the training sensor (DM-Tac) and two unseen sensors (GelSight Mini and FlexiTac), without policy fine-tuning.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2612.06044#S1.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2612.06044/2612.06044v1/fig2_method.png",
+        "caption": "Fig. 2: Overview of SeeingTouch. (a) Conventional visuotactile policies fuse visual and tactile features. (b) SeeingTouch conveys touch through a physical LED display observed by the cameras, without a dedicated tactile encoder. (c) SeeingTouch-WAM adds training-only predictive supervision: future visual features are predicted from actions and aligned with a frozen tactile VAE. Only the vision-based policy is deployed.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2612.06044#S3.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/2612.06044/2612.06044v1/fig3_experimental_setup.png",
+        "caption": "Fig. 3: Experimental setup and manipulation tasks. (a) Robot platform, front and wrist cameras, and gripper-mounted LED display. (b) Evaluation placements and configurations for the six tasks; overlays indicate the tested variations. (c) Front and wrist RGB observations across all six tasks with tactile feedback displayed.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2612.06044#S4.F3"
+      },
+      {
+        "url": "https://arxiv.org/html/2612.06044/2612.06044v1/fig4_seeing_touch_through_vision.png",
+        "caption": "Fig. 4: Contact geometry decoded from frozen visual features. (a) Linear probes estimate contact location, orientation, and area. (b–d) Probe performance with the physical display visible or masked on identical held-out observations. Bars show six-task means, dots individual tasks, and error bars 95% episode-bootstrap confidence intervals. Lower errors and higher R2R^{2} indicate better decoding.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2612.06044#S5.F4"
+      }
+    ]
+  },
+  "paper-collab-2612_04141": {
+    "sourceUrl": "https://arxiv.org/html/2612.04141",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2612.04141/2612.04141v1/ARCHITECTURE.png",
+        "caption": "Figure 2: GateWAM with multi-future prediction and reliability-aware action selection. RGB-D observations and historical keyframes are encoded by a frozen PaliGemma backbone. MFP predicts K=4K=4 compact future hypotheses, decoded into spatial goal features. SCFF modulates future features before past–present–future (PPF) attention in both coarse and fine stages. The coarse stage generates multi-view translation heatmaps, and minimum cross-view reprojection disagreement selects the most consistent future. GateNet uses hypothesis dispersion and coarse-stage policy signals to select between future-conditioned and goal-off coarse proposals. The selected branch undergoes fine-stage refinement to predict translation, rotation, gripper state, and collision. The compressor encoder provides training targets, while its frozen decoder reconstructs future features at inference.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2612.04141#S2.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/2612.04141/2612.04141v1/heatmaps_mfp_gate.png",
+        "caption": "Figure 3: Representative multi-solution tasks visualized as heatmaps.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2612.04141#S4.F3"
+      },
+      {
+        "url": "https://arxiv.org/html/2612.04141/2612.04141v1/figures/real_deploy.png",
+        "caption": "Figure 4: Real-robot task sequences and success counts with and without future conditioning over 30 trials per task.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2612.04141#S4.F4"
+      },
+      {
+        "url": "https://arxiv.org/html/2612.04141/2612.04141v1/future_localization.png",
+        "caption": "Figure 7: Predicted futures can resolve spatial ambiguity, but can also misdirect localization. Stage-1 translation distributions from the same policy with its future input masked or conditioned on a single-future prediction, on identical observations and histories. (a) The masked distribution has competing modes across views and its final 3D action aims between blocks; conditioning selects a legal block and completes the pick. (b) Conditioning shifts attention from a legal block to an existing stack and undoes a placement in both branch repeats. All panels have identical square dimensions and show the full 224×224224\\times 224 view at the same scale. Rows show top and right projections; stars mark per-view maxima, which need not coincide with the final action obtained by 3D fusion and refinement. Heat uses a common relative log scale over three decades, normalized by each map’s maximum; HH denotes entropy divided by the log of the number of pixels. Object classes are privileged annotations used only for analysis. Examples are selected from eight Stack Blocks training episodes; they illustrate mechanisms rather than held-out gains.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2612.04141#S2.F7"
+      }
+    ]
+  },
+  "paper-collab-2611_41489": {
+    "sourceUrl": "https://arxiv.org/html/2611.41489",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2611.41489/2611.41489v1/02DINOWAM.png",
+        "caption": "Figure 2: DINO-WAM Architecture and Attention Mask. Left: DINO-WAM adopts a Mixture-of-Transformers [27] with three modality-specific experts, each with its own normalization, projection, and feed-forward layers, while sharing masked joint attention. The context expert encodes the current camera views using a frozen DINOv2 [32] encoder, the language instruction using a frozen CLIP text encoder [35], and the robot state through a linear projection. The world expert denoises future DINOv2 features dd, while the action expert denoises the action chunk at+1:t+Ha_{t+1:t+H}. The two streams are independently corrupted under flow matching at flow times τd\\tau_{d} and τa\\tau_{a}. Right: The attention mask used during training. World and action tokens attend to the shared context and within their own streams, but are prevented from attending to one another. This allows future-feature prediction to shape the shared context representation without allowing action generation to depend on predicted future features. At inference, the world tokens are removed and only the action chunk is generated, retaining the computational cost of a standard action-only policy.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2611.41489#S2.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/2611.41489/2611.41489v1/Setup.png",
+        "caption": "Figure 7: Real-World Deployment Setup. We evaluate DINO-WAM on real-world disassembly tasks using a 7-DoF Franka robot equipped with two RGB cameras for visual observation.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2611.41489#S4.F7"
+      },
+      {
+        "url": "https://arxiv.org/html/2611.41489/2611.41489v1/RealWorldDeployment.png",
+        "caption": "Figure 8: Real-world Deployment of DINO-WAM. Examples of DINO-WAM executing four real-world disassembly tasks, together with success-rate comparisons against baseline policies.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2611.41489#S4.F8"
+      },
+      {
+        "url": "https://arxiv.org/html/2611.41489/2611.41489v1/SuppActionOnly.png",
+        "caption": "Figure 9: Action-Only Objective Baseline. Left: The baseline retains DINO-WAM’s context and action pathways. Frozen DINOv2 [32] features from the current camera views, a frozen CLIP [35] instruction embedding, and the robot state form the context tokens. The action expert denoises a 10-step action chunk using flow matching. Training uses the same masked Mixture-of-Transformers [27] architecture as DINO-WAM, but optimizes only the action loss. Right: Context tokens attend only to context; action tokens attend to context and other action tokens. At inference, only the context and action pathways are evaluated, with 20 Euler steps to generate the action chunk.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2611.41489#S6.F9"
+      }
+    ]
+  },
+  "paper-collab-2611_41449": {
+    "sourceUrl": "https://arxiv.org/html/2611.41449",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2611.41449/2611.41449v1/Figure2.png",
+        "caption": "Fig. 2: Statistics of EoL3D. (a) Disassembly steps by operation and target part. (b) Annotated parts and masks of each class, with their occlusion levels. (c) Other data types in the dataset. (d) QA pairs of each question type. (e) Robot demonstrations of each target component in the two collection settings.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2611.41449#S3.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/2611.41449/2611.41449v1/Figure3.png",
+        "caption": "Fig. 3: From data collection to benchmarks in EoL3D. Human disassembly of EoL desktops is captured step by step from multiple views. Components are then annotated across steps under persistent instance identities with their masks and states, from which part-level point clouds and QA pairs are derived. The resulting data support benchmarks on component detection and segmentation, monocular depth estimation, vision-language reasoning, and robotic disassembly. Vision-language scores are averaged over the tasks in Table III.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2611.41449#S3.F3"
+      },
+      {
+        "url": "https://arxiv.org/html/2611.41449/2611.41449v1/Figure4.jpg",
+        "caption": "Fig. 4: Complete annotated sequence of desktop D18. Scanner images with visible-region masks run backward from S48 at the top left to the initial observation, S01. Except for S01, each label names the operation that produced the observation. Moving backward restores the configuration before each operation: a removed part returns, or a part returns to an earlier state. Colors indicate classes. The chassis is annotated but left uncolored.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2611.41449#A2.F4"
+      },
+      {
+        "url": "https://arxiv.org/html/2611.41449/2611.41449v1/Figure5.jpg",
+        "caption": "Fig. 5: Full-extent and visible-region masks on one Scanner image (D28, initial observation). (a) The image. (b) Full-extent masks of all parts. (c) Visible-region masks. (d) The motherboard, with its full extent outlined in red and its visible region filled. Colors as in Fig. 4.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2611.41449#A2.F5"
+      }
+    ]
+  },
+  "paper-collab-2610_22932": {
+    "sourceUrl": "https://arxiv.org/html/2610.22932",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2610.22932/2610.22932v2/teaser.png",
+        "caption": "Fig. 1: From human touch to robot manipulation. We learn a visual–tactile predictor from paired human egocentric videos and tactile measurements, fine-tune it to the dexterous robot hand domain through anatomical region correspondences, and use the adapted predictor to supply touch for downstream policy learning across four simulated and four real-world tasks.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2610.22932#S1.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2610.22932/2610.22932v2/human_touch_prior.png",
+        "caption": "Fig. 2: Visual–tactile prediction model. Frozen DINOv2 and WiLoR backbones extract scene and hand-local features. Temporal aggregation and cross-attention condition a flow-matching generator that produces bimanual 21×2121\\times 21 tactile fields from Gaussian noise at inference. During training, the generator receives ground-truth fields interpolated with noise and learns the corresponding velocity field.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2610.22932#S1.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/2610.22932/2610.22932v2/robot_adaptation.png",
+        "caption": "Fig. 3: Robot adaptation and policy learning. Anatomical correspondences map robot measurements to the canonical grid for predictor fine-tuning under the same flow objective. The adapted predictor supplies touch information for robot policies in both the simulation and real robot hands.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2610.22932#S3.F3"
+      },
+      {
+        "url": "https://arxiv.org/html/2610.22932/2610.22932v2/robot_anatomical_mapping.png",
+        "caption": "Fig. 4: Bidirectional anatomical mapping. (a) The forward mapping creates fine-tuning supervision. Simulator link forces are distributed over their corresponding canonical cells, while real-glove taxels are averaged within each covered cell to form targets on the shared 217-cell grid. (b) The inverse mapping turns a predicted grid into policy inputs. Regional max pooling and thresholding produce a continuous pressure feature and a binary contact flag per link for reinforcement learning in simulation. A ridge decoder estimates the 880 taxel responses, which are quantile-mapped and rendered as a tactile image for N0N_{0}-VTLA post-training.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2610.22932#S3.F4"
+      }
+    ]
+  },
+  "paper-collab-2610_19248": {
+    "sourceUrl": "https://arxiv.org/html/2610.19248",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2610.19248/2610.19248v1/Figure1.png",
+        "caption": "Figure 1: Compared with outcome-only filtering and reward-based adaptation, PACER uses outcome and safety annotations to determine imitation eligibility, then combines execution-process evidence with trace roles to assign bounded weights to valid action chunks in the native supervised action loss.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2610.19248#S1.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2610.19248/2610.19248v1/Figure2.png",
+        "caption": "Figure 2: PACER converts autonomous rollouts, operator corrections, and supplementary clean demonstrations into a weighted native-loss training signal by checking imitation eligibility and weighting valid action chunks with process evidence.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2610.19248#S2.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/2610.19248/2610.19248v1/Figure3.png",
+        "caption": "Figure 3: One post-training collection cycle, starting from the initial policy after supervised fine-tuning. A rollout ends in a non-success state (a–c), an operator correction is seeded from that state (d–e), the arm returns to home (f–g), and a supplementary clean demonstration is recorded for the same cell (h–j).",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2610.19248#A2.F3"
+      },
+      {
+        "url": "https://arxiv.org/html/2610.19248/2610.19248v1/Figure5.png",
+        "caption": "Figure 5: Held-out comparison on the CPU fan task across five methods. The first five rows show the reference policy πθ0\\pi_{\\theta_{0}}, vanilla post-SFT, outcome-only, fixed geometry, and selected PACER, in that order. Red circles mark wrong-location or off-target endpoints, yellow triangles mark near-miss endpoints, and green boxes mark endpoints that reach the target region. The sixth row is a separate, unscored illustration of the fixed downstream skill executed from a reached handoff state.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2610.19248#A7.F5"
+      }
+    ]
+  },
+  "paper-collab-2610_14159": {
+    "sourceUrl": "https://arxiv.org/html/2610.14159",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2610.14159/2610.14159v1/teaser_v7.png",
+        "caption": "Figure 1: DiTaR learns dense rewards from task-relevant latent dynamics. The DiTaR reward accelerates RL convergence while remaining stable under nuisance visual variations, enabling robust policy learning across diverse tasks.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2610.14159#S1.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2610.14159/2610.14159v1/pipelinev2.png",
+        "caption": "Figure 2: Pipeline overview. DiTaR disentangles task-irrelevant and task-relevant latents through an asymmetric two-stage representation learning procedure. A history- and language-conditioned rectified-flow model captures task-relevant transition dynamics, and the temporal difference of its residual-based compatibility score provides the dense reward.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2610.14159#S3.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/2610.14159/2610.14159v1/rl_performance.png",
+        "caption": "Figure 3: Main RL performance. DiTaR achieves strong and consistent policy learning across 12 MetaWorld and 4 ManiSkill tasks, outperforming Env-only, VIPER, Diffusion Reward, and ReWiND in aggregate performance. Panels use task-specific x-axis ranges for readability.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2610.14159#S4.F3"
+      },
+      {
+        "url": "https://arxiv.org/html/2610.14159/2610.14159v1/reward_analysis_v2.png",
+        "caption": "Figure 6: Reward robustness to visual perturbations. Per-frame reward trajectories on MetaWorld expert rollouts under lighting changes and 1.25×1.25\\times camera zoom. Δ\\Delta denotes the relative mean reward change from the clean rollout. DiTaR shows substantially smaller reward shifts than VIPER, Diffusion Reward, and ReWiND under both perturbations.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2610.14159#S4.F6"
+      }
+    ]
+  },
+  "paper-collab-2607_01684": {
+    "sourceUrl": "https://arxiv.org/html/2607.01684",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2607.01684/2607.01684v1/graph_abstract.png",
+        "caption": "Fig. 1: TacImag: Touch-informed manipulation without tactile sensors. (a) Motivation. Vision-only policies often fail in contact-rich manipulation because contact states are difficult to infer from visual observations alone. In contrast, policies equipped with tactile sensing can directly access contact information and achieve substantially higher performance. (b) TacImag framework. TacImag first trains a tactile imagination model to predict tactile observations from visual observations and proprioceptive states. The trained imagination model is then frozen and used to generate imagined tactile signals, which are subsequently consumed by a tactile-conditioned manipulation policy. (c) Simulation findings. The effectiveness of tactile imagination depends strongly on tactile representation and task characteristics. For contact-sensitive tasks, imagined TacFF closely matches the performance of real tactile sensing and consistently outperforms imagined TacRGB. For texture-sensitive tasks, imagined TacRGB provides the largest performance gains. (d) Real-world findings. Similar trends are observed on real robotic manipulation tasks. Imagined TacFF substantially improves performance on contact-sensitive tasks, while imagined TacRGB is most effective for texture-sensitive object discrimination.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2607.01684#S1.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2607.01684/2607.01684v1/architecture.png",
+        "caption": "Fig. 2: TacImag framework. TacImag enables touch-informed manipulation without tactile sensors at deployment. In Stage 1, a tactile imagination model is learned from paired visuotactile demonstrations using a conditional diffusion model that predicts tactile observations from visual observations and proprioceptive states. Separate models are trained for TacRGB and TacFF representations. After training, the imagination model is frozen. In Stage 2, imagined tactile observations generated by the frozen model are combined with visual and proprioceptive information to train a touch-informed manipulation policy. At deployment, the robot operates using only visual observations and proprioceptive states while internally generating tactile representations online.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2607.01684#S3.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/2607.01684/2607.01684v1/sim_tasks.png",
+        "caption": "Fig. 3: Simulation tasks and tactile imagination process. (A) Simulation benchmark used for evaluating TacImag. Tasks (a)–(e) are contact-sensitive manipulation tasks, including insertion and assembly scenarios where task success primarily depends on accurate contact interactions. Task (f) is a texture-sensitive sorting task that relies on object appearance and surface texture. For each task, the left image shows the initial state and the right image shows the goal state. Contact-sensitive tasks are trained and evaluated using wrist-view observations, whereas the texture-sensitive sorting task uses front-view observations. (B) Examples of tactile imagination using conditional diffusion models. Given visual observations and proprioceptive states, the model progressively denoises a tactile signal from Gaussian noise. Results are shown for representative contact-sensitive (top) and texture-sensitive (bottom) tasks using both TacRGB and TacFF representations. From left to right, the tactile representation evolves from Gaussian noise (k=100k=100) to the final imagined tactile observation (k=0k=0), which closely matches the corresponding ground-truth tactile signal.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2607.01684#S4.F3"
+      },
+      {
+        "url": "https://arxiv.org/html/2607.01684/2607.01684v1/heatmap.png",
+        "caption": "Fig. 4: Average success-rate improvement (%) over the Vision baseline for contact-sensitive and texture-sensitive tasks. Contact-sensitive tasks correspond to USB insertion, power-plug insertion, peg-in-hole, gear assembly, and bulb installation, while texture-sensitive tasks correspond to ball sorting. Physical tactile sensing and imagined tactile observations exhibit consistent task-dependent trends: TacFF provides larger gains on contact-sensitive tasks, whereas TacRGB is more beneficial for texture-sensitive tasks. The comparable improvements achieved by imagined tactile observations indicate that TacImag successfully captures task-relevant tactile information without requiring tactile hardware during deployment.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2607.01684#S4.F4"
+      }
+    ]
+  },
+  "paper-collab-2604_07084": {
+    "sourceUrl": "https://arxiv.org/html/2604.07084",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2604.07084/2604.07084v2/02FMP.png",
+        "caption": "Fig. 2: Flow Motion Policy architecture. This framework leverages current time-step tt planning information (i.e., planning scene (𝒫w\\mathcal{P}_{w}) point cloud, robot (𝒫r\\mathcal{P}_{r}) point cloud, robotic manipulator configuration (𝐪t\\mathbf{q}_{t})) together with robotic manipulator goal configuration (𝐪goal\\mathbf{q}_{\\text{goal}}) for end-to-end open-loop motion planning in complex environments. 𝐡t\\mathbf{h}_{t}, 𝐡r\\mathbf{h}_{r}, and 𝐡w\\mathbf{h}_{w} are the current time-step tt planning information corresponding embeddings, respectively, and 𝐡goal\\mathbf{h}_{\\text{goal}} is the goal configuration embeddings. “PointNet++” are set abstraction layers from PointNet++ [28]. ϵ∼𝒩⁡(0,I)\\epsilon\\sim\\mathcal{N}(0,I) is Gaussian noise, tt is flow time, and x0x^{0} is denoised increment action sequence. Best-of-NN Sampling operates on a batch of planned motions and utilizes a lightweight inference-time optimization process to output the first collision-free path.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2604.07084#S2.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/2604.07084/2604.07084v2/10MultiModal.png",
+        "caption": "Fig. 5: Best-of-NN Sampling. Qualitative path diversity of Flow Motion Policy for a fixed start-goal-scene query. Flow Motion Policy generates diverse path proposals which enables best-of-NN sampling to select collision-free candidates after collision checking.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2604.07084#S4.F5"
+      },
+      {
+        "url": "https://arxiv.org/html/2604.07084/2604.07084v2/03TTS.png",
+        "caption": "Fig. 7: Time-to-Solution for FMP across different policy head architectures with various numbers of sampled paths (N∈[10,200]N\\in[10,200]) at inference. “DiT” denotes DiT-Block Policy [36].",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2604.07084#S4.F7"
+      },
+      {
+        "url": "https://arxiv.org/html/2604.07084/2604.07084v2/10DemoSetup.png",
+        "caption": "Fig. 12: Real-World Deployment Setup: Illustration of the deployment of Flow Motion Policy in a real-world environment. A calibrated camera (Intel RealSense D435i RGB-D) is used to capture the workspace point cloud.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2604.07084#S4.F12"
+      }
+    ]
+  },
+  "paper-collab-2604_01414": {
+    "sourceUrl": "https://arxiv.org/html/2604.01414",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2604.01414/2604.01414v2/Contact-Aware_Manipulation_Challenges.png",
+        "caption": "Fig. 1: Contact-Aware Manipulation Challenges. The top row shows that relying solely on visual input leaves the policy contact-unaware, causing failures in relevant tasks. The middle row shows that naively fusing F/T signals with visual features can degrade policy accuracy during free-space motion. The bottom-left panel shows that the predicted torque guidance weight varies interpretably over inference steps, rising during contact phases and falling during free-space motion. We evaluate across three contact-rich tasks (right), and our method achieves 82% average success rate, outperforming all baselines by a substantial margin (bottom).",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2604.01414#S1.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2604.01414/2604.01414v2/images/Overview_of_the_Proposed_Method.png",
+        "caption": "Fig. 2: Overview of the Proposed Method. RGB images are encoded using ResNet, with each camera view processed by a separate encoder. Torque signals are encoded using an MLP. The resulting torque features are then passed through a contact-gated module, which modulates them based on contact status to produce contact-gated torque features. A scale predictor takes the concatenated vision and torque features as input and outputs a scalar weight that determines the relative influence of torque information. The final denoising noise ϵ^\\hat{\\epsilon} is obtained by blending these two predictions according to the predicted scale.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2604.01414#S2.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/2604.01414/2604.01414v2/Visualization_of_the_three_tasks.png",
+        "caption": "Fig. 3: Visualization of the Three Tasks. First row: egg boiler lid opening, second row: weight-based bottle placement, and third row: twisty connector pull out.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2604.01414#S4.F3"
+      },
+      {
+        "url": "https://arxiv.org/html/2604.01414/2604.01414v2/Failure_Cases_Due_to_Distracting_Torque_Features.png",
+        "caption": "Fig. 6: Failure Cases Due to Distracting Torque Features",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2604.01414#S4.F6"
+      }
+    ]
+  },
+  "paper-collab-2603_13615": {
+    "sourceUrl": "https://arxiv.org/html/2603.13615",
+    "figures": [
+      {
+        "url": "https://arxiv.org/html/2603.13615/2603.13615v1/figures/teaser10.jpg",
+        "caption": "Figure 1: Qualitative comparison between a baseline world model and EgoHOI. Starting from the same first frame, EgoHOI integrates physics-informed embeddings to model hand–object interaction dynamics, improving ego-motion consistency, kinematic fidelity, and object integrity over time. Zoom-ins highlight clearer contact details and reduced drift.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2603.13615#S0.F1"
+      },
+      {
+        "url": "https://arxiv.org/html/2603.13615/2603.13615v1/pipeline.png",
+        "caption": "Figure 2: Overview of EgoHOI pipeline. We formulate EgoHOI as an egocentric world model that represents frames with a latent internal state and predicts action-driven transitions with a DiT backbone. Physics-informed embeddings distilled from reconstruction-based 3D priors, together with the first-frame object appearance, are integrated into the latent dynamics via lightweight adapters, enabling realistic hand–object interactions, geometry-consistent ego-motion, and stable object identity under viewpoint changes.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2603.13615#S2.F2"
+      },
+      {
+        "url": "https://arxiv.org/html/2603.13615/2603.13615v1/compare_with_baseline.png",
+        "caption": "Figure 3: Qualitative comparison with baselines. Columns from left to right show the ground truth (GT), Wan, Cosmos-2B, Cosmos-14B, Uni3C, and our EgoHOI model. All methods receive the same first frame as input; compared with the baselines, our model better preserves hand and object geometry, maintains object identity, and produces more stable interaction dynamics over time. See the zooming boxes for comparison of the fine-grained details.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2603.13615#S3.F3"
+      },
+      {
+        "url": "https://arxiv.org/html/2603.13615/2603.13615v1/HKE2.png",
+        "caption": "Figure 4: Qualitative results for ablation on kinematic fidelity. Rows: GT, Base, HKE Injection, Ours (EgoHOI). HKE improves hand articulation stability and reduces local shape distortion. Zoom-in boxes highlight clearer hand–object contact details. The full model is the most stable, matching MR/MPJPE/RMSE.",
+        "alt": "Refer to caption",
+        "sourceUrl": "https://arxiv.org/html/2603.13615#S4.F4"
+      }
+    ]
+  }
+}
