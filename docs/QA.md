@@ -27,4 +27,8 @@ The updated app passed `npm run check`, `npm run build` and a headless Edge inte
 
 The production build completes with the existing large-chunk advisory and third-party module-directive warnings.
 
+### Source-figure URL correction
+
+The initial interaction pass verified the lightbox controls but did not assert successful image decoding. A subsequent report identified duplicated arXiv identifiers in 298 image URLs, caused by resolving relative image paths against a directory-style page URL. Those paths now resolve against the document URL. All 302 image URLs were checked for a successful image response (one timeout passed on individual retry). The browser pass additionally asserts nonzero natural image dimensions for the representative paper's four thumbnails and the lightbox image. The media-index check rejects the duplicated-path pattern, and paper-specific component keys isolate image-failure state when switching papers. External source availability can still change after verification.
+
 Inspected opening, each depth level, representative-paper reading, full network and mobile screenshots. The introduction reduces initial information load while retaining arbitrary dragging and the complete source collection. Reading coverage and analytical boundaries remain visible alongside original sources.

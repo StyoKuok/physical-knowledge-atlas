@@ -176,7 +176,7 @@ function RecordDetails({ item, edge, navigate, close }) {
               <Section title="The method and what it establishes">{r.method}</Section>
               <Section title="Where the claim stops">{r.boundary}</Section>
               <Section title="Connection to the agenda">{r.connection}</Section>
-              <PaperFigures paperId={r.id} />
+              <PaperFigures key={r.id} paperId={r.id} />
               <details>
                 <summary>Original abstract & source record</summary>
                 <p>{r.abstract || "Follow the original source for its full abstract."}</p>

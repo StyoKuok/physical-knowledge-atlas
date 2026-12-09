@@ -33,6 +33,16 @@ for (const match of routeLists)
       key[1]
     );
 assert(!/[\u4e00-\u9fff]/.test(source), "Public research introduction must use English");
+const media = JSON.parse(fs.readFileSync(path.join(root, "docs/paper-media.json"), "utf8"));
+let figureCount = 0;
+for (const [paperId, record] of Object.entries(media)) {
+  assert(papers.some((paper) => paper.id === paperId), paperId);
+  for (const figure of record.figures) {
+    assert(/^https:\/\//.test(figure.url) && figure.caption && figure.sourceUrl, paperId);
+    assert(!/arxiv\.org\/html\/\d{4}\.\d{4,5}(?:v\d+)?\/\d{4}\.\d{4,5}v\d+\//.test(figure.url), `Duplicated arXiv path: ${figure.url}`);
+    figureCount++;
+  }
+}
 console.log(
   JSON.stringify(
     {
@@ -44,6 +54,7 @@ console.log(
       sourceChecks: "pass",
       readingPaths: "pass",
       publicSourcePatternCheck: "pass",
+      mediaIndex: { papers: Object.values(media).filter((record) => record.figures.length).length, figures: figureCount },
     },
     null,
     2
